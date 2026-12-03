@@ -44,14 +44,16 @@ live site (no local addresses, sitemap, canonical links, social image).
 This folder is its own Git repository (separate from the platform repository, which must never be published: it holds
 code and data that are not part of the website). Connect it once, then every push publishes a new version:
 
-1. Create an empty private repository on GitHub (no README), then in this folder run
-   `git remote add origin https://github.com/<account>/flashintel-website.git` and `git push -u origin main`.
+1. Create an empty private repository on GitHub (no README), then double-click `connect-github.cmd` and paste its
+   address (or run `git remote add origin https://github.com/<account>/flashintel-website.git` and
+   `git push -u origin main`).
 2. In Cloudflare: Workers & Pages, Create, Pages, Connect to Git, choose the repository. Settings: framework preset
    None, build command `npm run release`, build output directory `dist`, root directory empty. The Node version comes
    from `.node-version`. The release command also runs the checks, so a broken page never goes live.
 3. Add the custom domain `flashintel.net` in the project's Custom domains tab.
 
-Daily routine: edit with the live preview, then `git add -A`, `git commit -m "what changed"`, `git push`. The host builds
+Daily routine: edit with the live preview, then double-click `save-and-publish.cmd` (or run `git add -A`,
+`git commit -m "what changed"`, `git push`). The host builds
 and publishes within a minute or two. Every other branch gets a private preview address, so a larger change can be
 reviewed before it is merged into `main`. To undo a bad change, revert the commit and push.
 
