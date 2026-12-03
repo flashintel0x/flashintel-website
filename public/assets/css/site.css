@@ -306,7 +306,7 @@ body.menu-open .panel{opacity:1}body.menu-open .panel a{opacity:1;transform:none
 .mod-head p{color:var(--muted)}
 .types{display:flex;flex-wrap:wrap;gap:var(--s75);margin-top:var(--s75);padding:0;list-style:none}
 .types li{padding:var(--s50) var(--s200);border:1px solid #b9f0e3;border-radius:999px;background:var(--soft);color:var(--accd);font-size:14px;line-height:20px;font-weight:500}
-.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s200);margin-bottom:var(--s200)}
+.lvls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s200);margin-bottom:var(--s200)}
 .lvl{display:grid;gap:var(--s100);align-content:start;padding:var(--s300);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -28px #0f1d2455}
 .lvl-tag{justify-self:start;padding:var(--s25) var(--s200);border-radius:999px;background:var(--ink);color:#fff;letter-spacing:.04em;text-transform:uppercase}
 .lvl p{color:var(--muted)}.lvl .ticks{margin-top:var(--s50)}
