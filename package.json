@@ -1,0 +1,16 @@
+{
+  "name": "flashintel-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The public FlashIntel website. Static pages built by build.mjs, no dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev.mjs --open",
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --prod",
+    "check": "node check.mjs",
+    "release": "node build.mjs --prod && node check.mjs --prod",
+    "serve": "node serve.mjs"
+  }
+}

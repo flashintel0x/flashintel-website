@@ -1,0 +1,45 @@
+<!--meta {"title":"Security · FlashIntel","description":"How FlashIntel protects sensitive intelligence: multi factor sign in, roles, tenant isolation, encrypted records, audit logging and responsible OSINT.","nav":"security"}-->
+<section class="page-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <span class="eyebrow caption-4">Security</span>
+    <h1 class="heading-2" id="page-title">Built to hold sensitive findings</h1>
+    <p class="lede body-7">Intelligence about your exposure is sensitive by nature. These safeguards are part of the platform, not add ons.</p>
+  </div>
+</section>
+
+<section class="section tight" aria-label="Safeguards">
+  <div class="wrap">
+    <div class="dgrid reveal">
+      <article class="dcell"><span class="ico">{{icon:key}}</span><h2 class="heading-6">Authentication</h2><ul class="ticks body-6"><li>Authenticator app codes on top of passwords</li><li>Session cookies that scripts cannot read and other sites cannot send</li><li>Protection against cross site request forgery on every change</li></ul></article>
+      <article class="dcell"><span class="ico">{{icon:users}}</span><h2 class="heading-6">Access control</h2><ul class="ticks body-6"><li>Admin and viewer roles, with viewers limited to their own settings</li><li>Each organization's data isolated from every other</li><li>New accounts wait for approval before they can sign in</li></ul></article>
+      <article class="dcell"><span class="ico">{{icon:shield-check}}</span><h2 class="heading-6">Data protection</h2><ul class="ticks body-6"><li>Sensitive records encrypted at rest</li><li>Exposed personal data shown masked by default</li><li>Account actions written to an audit log</li></ul></article>
+      <article class="dcell"><span class="ico">{{icon:network}}</span><h2 class="heading-6">Integrations</h2><ul class="ticks body-6"><li>API keys limited to the scope you grant</li><li>Keys can be revoked at any time and stop working at once</li><li>Indicator exports in the STIX format</li></ul></article>
+      <article class="dcell"><span class="ico">{{icon:globe}}</span><h2 class="heading-6">Network safety</h2><ul class="ticks body-6"><li>Collectors reach external sources over HTTPS</li><li>Requests to private and reserved network addresses are blocked</li><li>Redirects to other sites never carry your credentials</li></ul></article>
+      <article class="dcell"><span class="ico">{{icon:search}}</span><h2 class="heading-6">Responsible OSINT</h2><ul class="ticks body-6"><li>Checks that contact third party sites run only when chosen</li><li>They never send a password or a password reset request</li><li>Every such check is recorded with the search that ran it</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="honest-title">
+  <div class="wrap split2">
+    <div class="reveal">
+      <span class="eyebrow caption-4">Transparency</span>
+      <h2 class="heading-3" id="honest-title">We show what is connected, and say what is not</h2>
+    </div>
+    <div class="reveal">
+      <p class="body-7 muted">FlashIntel keeps real results apart from missing integrations. A source that is only listed in the catalog is labeled as such, and a capability that is not connected is shown as unavailable instead of estimated.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="final-title">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2 class="heading-3" id="final-title">Ask us how it is deployed</h2>
+        <p class="body-3">Contact us with your security questions. The platform runs on PostgreSQL and can be hosted in your own environment.</p>
+      </div>
+      <a class="btn btn-primary btn-lg button-md" href="/contact.html">Contact us {{i:arrow}}</a>
+    </div>
+  </div>
+</section>

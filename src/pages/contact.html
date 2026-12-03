@@ -1,0 +1,45 @@
+<!--meta {"title":"Contact · FlashIntel","description":"Talk to the FlashIntel team about threat intelligence for your organization.","nav":"contact"}-->
+<section class="contact-hero" aria-labelledby="page-title">
+  <div class="wrap contact-wrap">
+    <div class="contact-intro">
+      <span class="eyebrow caption-4">Contact</span>
+      <h1 class="heading-2" id="page-title">Talk to the FlashIntel team</h1>
+      <p class="lede body-7">Tell us about your organization and the domains, brands and people you need to protect. We will walk you through what FlashIntel can show you.</p>
+    </div>
+
+    <div class="contact-card">
+      <form class="cform" id="contact-form" novalidate <!--if-email-->data-mailto="{{CONTACT_EMAIL}}"<!--end-email-->>
+        <div class="fld"><label class="sr" for="cf-first">First name</label><input id="cf-first" name="firstname" type="text" placeholder="First name" autocomplete="given-name" required></div>
+        <div class="fld"><label class="sr" for="cf-last">Last name</label><input id="cf-last" name="lastname" type="text" placeholder="Last name" autocomplete="family-name" required></div>
+        <div class="fld"><label class="sr" for="cf-email">Business email</label><input id="cf-email" name="email" type="email" placeholder="Business email" autocomplete="email" inputmode="email" required></div>
+        <div class="fld"><label class="sr" for="cf-phone">Phone number (optional)</label><input id="cf-phone" name="phone" type="tel" placeholder="Phone number (optional)" autocomplete="tel" inputmode="tel"></div>
+        <div class="fld"><label class="sr" for="cf-job">Job title</label><input id="cf-job" name="jobtitle" type="text" placeholder="Job title" autocomplete="organization-title" required></div>
+        <div class="fld"><label class="sr" for="cf-company">Company</label><input id="cf-company" name="company" type="text" placeholder="Company" autocomplete="organization" required></div>
+        <div class="fld full"><label class="sr" for="cf-country">Country</label><select id="cf-country" name="country" autocomplete="country-name" required><option value="" disabled selected>Country</option>{{countries}}</select></div>
+        <div class="fld full"><label class="sr" for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="What would you like to protect or investigate?" maxlength="1500" required></textarea></div>
+        <div class="submit full">
+          <button class="btn btn-primary btn-lg button-md" type="submit">Send message</button>
+          <p class="form-status body-6" data-status role="status" aria-live="polite"></p>
+          <!--if-email--><p class="form-note caption-5">Sending opens a message in your email app, addressed to our sales team. This page does not store what you type.</p><!--end-email-->
+          <!--if-no-email--><p class="form-note caption-5">Sending is not switched on yet because our contact address has not been published.</p><!--end-no-email-->
+        </div>
+      </form>
+    </div>
+
+    <div class="contact-side">
+      <div class="side-block">
+        <h2 class="heading-6">What to include</h2>
+        <ul class="ticks body-6"><li>Your organization and sector</li><li>The domains and brands you want watched</li><li>The teams that will use FlashIntel</li></ul>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="side-block">
+        <h2 class="heading-6">Prefer to look around first?</h2>
+        <div class="side-links">
+          <a class="link body-6" href="/#tour">Take the platform tour{{i:arrow}}</a>
+<!--if-platform-->          <a class="link body-6" href="{{PLATFORM_URL}}/#/register">Request access{{i:arrow}}</a>
+<!--end-platform-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
