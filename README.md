@@ -31,8 +31,9 @@ live site (no local addresses, sitemap, canonical links, social image).
 
 ## Put it on flashintel.net
 
-1. Windows: double-click `build-for-upload.cmd`. Anywhere: `node build.mjs --prod && node check.mjs --prod`
-   (or `npm run release`). It builds the public version into `dist/` and stops if anything is wrong.
+1. Windows: double-click `build-for-upload.cmd`. Anywhere: `npm run build` (the same as
+   `node build.mjs --prod && node check.mjs --prod`). It builds the public version into `dist/` and stops if anything
+   is wrong. `npm run build:preview` (or `node build.mjs`) makes the local preview build instead.
 2. Upload the contents of `dist/` to a static host and point the domain at it. Cloudflare Pages and Netlify both read
    `dist/_headers` (security headers) and serve `404.html` for unknown paths; any other static host works if it applies
    the same headers (they are listed in `public/_headers` and `serve.mjs`) and serves `404.html` for unknown paths.
@@ -47,10 +48,11 @@ code and data that are not part of the website). Connect it once, then every pus
 1. Create an empty private repository on GitHub (no README), then double-click `connect-github.cmd` and paste its
    address (or run `git remote add origin https://github.com/<account>/flashintel-website.git` and
    `git push -u origin main`).
-2. In Cloudflare: Workers & Pages, Create, Pages, Connect to Git, choose the repository. Settings: framework preset
-   None, build command `npm run release`, build output directory `dist`, root directory empty. The Node version comes
-   from `.node-version`. The release command also runs the checks, so a broken page never goes live.
-3. Add the custom domain `flashintel.net` in the project's Custom domains tab.
+2. In Cloudflare: Workers & Pages, Create, Import a repository, choose the repository. Keep the defaults: build command
+   `npm run build`, deploy command `npx wrangler deploy`, root directory empty. `npm run build` is the production
+   build plus the checks, so a broken page never goes live. `wrangler.jsonc` tells Cloudflare to publish `dist/`, serve
+   clean addresses and show `404.html` for unknown addresses. The Node version comes from `.node-version`.
+3. Attach `flashintel.net` to the Worker: Settings, Domains & Routes, Add, Custom domain.
 
 Daily routine: edit with the live preview, then double-click `save-and-publish.cmd` (or run `git add -A`,
 `git commit -m "what changed"`, `git push`). The host builds

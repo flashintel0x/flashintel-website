@@ -7,10 +7,10 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "node dev.mjs --open",
-    "build": "node build.mjs",
-    "build:prod": "node build.mjs --prod",
+    "build": "node build.mjs --prod && node check.mjs --prod",
+    "build:preview": "node build.mjs",
     "check": "node check.mjs",
-    "release": "node build.mjs --prod && node check.mjs --prod",
+    "release": "npm run build",
     "serve": "node serve.mjs"
   }
 }
