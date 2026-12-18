@@ -68,7 +68,7 @@ ${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-im
  html=html.replaceAll('/assets/css/site.css"','/assets/css/site.css?v='+cssV+'"').replaceAll('/assets/js/site.js"','/assets/js/site.js?v='+jsV+'"').replaceAll('/assets/js/theme.js"','/assets/js/theme.js?v='+themeV+'"');
  if(file==='index.html'&&SITE_URL){
   html=html.replace('<main id="main" tabindex="-1">',`<main id="main" tabindex="-1" itemscope itemtype="https://schema.org/WebSite">
-<meta itemprop="name" content="FlashIntel"><link itemprop="url" href="${esc(url)}">`);
+<meta itemprop="name" content="FlashIntel"><meta itemprop="alternateName" content="FlashIntel Platform"><link itemprop="url" href="${esc(url)}">`);
  }
  // Platform links: kept only when the platform has a public address.
  html=PLATFORM_URL?html.replace(/<!--if-platform-->([\s\S]*?)<!--end-platform-->/g,'$1'):html.replace(/<!--if-platform-->[\s\S]*?<!--end-platform-->/g,'');

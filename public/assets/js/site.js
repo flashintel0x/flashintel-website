@@ -411,7 +411,7 @@ if('IntersectionObserver' in window&&!reduced.matches){
     splitWords(h,'w').forEach((w,i)=>w.firstChild.style.setProperty('--wd',Math.min(i*.04,.4)+'s'));
     h.classList.add('wr');show.observe(h);
   });
-  const selector=['main .section .lede','main .section .kicker','.steps button','.case-art','.ai-roles details','.ask','.tour-shell','.faq details','.flow-steps li','.closing .kicker','.closing .button','.rail a','.sources-head','.mod','.depth li','.statement .lede','.ledger>div','.coverage-sample','.cform','.endgrid>*','.foot-mark','.tagline .kicker'].join(',');
+  const selector=['main .section .lede','main .section .kicker','.steps button','.case-art','.ai-roles details','.ask','.tour-shell','.faq details','.flow-steps li','.closing .kicker','.closing .button','.rail a','.sources-head','.mod','.depth li','.cform','.endgrid>*','.foot-mark','.tagline .kicker'].join(',');
   const targets=all(selector).filter(el=>!el.closest('.hero,.intro,.mast,.team,[hidden]'));
   const order=new Map();
   targets.forEach(el=>{const n=order.get(el.parentElement)||0;order.set(el.parentElement,n+1);el.style.setProperty('--d',Math.min(n*.07,.42)+'s');el.classList.add('rv')});
@@ -420,7 +420,7 @@ if('IntersectionObserver' in window&&!reduced.matches){
   listen(window,'motionchange',()=>{if(paused){targets.forEach(el=>el.classList.add('in'));all('.wr').forEach(el=>el.classList.add('in'))}});
 }
 // Pointer light: a soft glow follows the mouse; cards light their border near it.
-all('.cform,.mod,.coverage-sample').forEach(el=>el.classList.add('glow'));
+all('.cform,.mod').forEach(el=>el.classList.add('glow'));
 if(fine.matches){
   listen(document,'pointermove',e=>{
     const card=e.target.closest?.('.glow');if(!card)return;

@@ -247,8 +247,8 @@ html[data-theme=light] .beacon i{background:#00a382;box-shadow:0 0 0 4px #00a382
 
 /* ---------------------------------------------------------------- sections */
 .section{padding-block:var(--section)}
-.split,.ledger,.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s-700);align-items:center}
-.faq .split,.ledger,.contact,.about{align-items:start}
+.split,.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s-700);align-items:center}
+.faq .split,.contact,.about{align-items:start}
 .split .lede{max-width:520px}
 .case,.faq,.tour{border-top:1px solid var(--line)}
 .case{background:var(--bg-2)}
@@ -469,7 +469,7 @@ html[data-theme=light] .foot-mark:after{background:linear-gradient(100deg,transp
 .orbits a:nth-child(5){left:33.8%;top:86%}
 .orbits a:nth-child(6){left:17.6%;top:50%}
 .library{display:grid;grid-template-columns:240px 1fr;gap:var(--s-700);align-items:start}
-.directory,.ledger>div:first-child,.contact>div:first-child{position:sticky;top:calc(var(--head) + var(--s-400))}
+.directory,.contact>div:first-child{position:sticky;top:calc(var(--head) + var(--s-400))}
 .directory a{gap:var(--s-100);font-size:14px;line-height:20px;padding-block:var(--s-100);color:var(--text-2);border-top-color:var(--line)}
 .directory b{color:var(--accent-text)}
 .directory a.active{color:var(--accent-text)}
@@ -501,14 +501,6 @@ html[data-theme=light] .foot-mark:after{background:linear-gradient(100deg,transp
 .team .textlink{margin-top:var(--s-300)}
 .team figure img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050c0f;border:1px solid var(--line-3);border-radius:16px;box-shadow:var(--shadow)}
 .team figcaption{text-align:right;margin-top:var(--s-100)}
-.statement{padding-block:var(--s-900);background:var(--bg-2);border-top:1px solid var(--line)}
-.statement .lede{max-width:600px;margin-bottom:var(--s-300)}
-.coverage-sample{background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:var(--s-400)}
-.coverage-sample>div{margin-top:var(--s-300)}
-.coverage-sample h3 span{display:inline-grid;place-items:center;border:1px solid;border-radius:50%;font-size:14px;width:24px;height:24px;vertical-align:middle;margin-right:var(--s-75);color:var(--accent-text)}
-.coverage-sample div+div h3 span{color:#ffbf82}
-html[data-theme=light] .coverage-sample div+div h3 span{color:#a75a00}
-.coverage-sample p{color:var(--text-2);margin:var(--s-75) 0 0 var(--s-400)}
 .depth{background:var(--bg-2);border-block:1px solid var(--line)}
 .depth li{display:flex;gap:var(--s-400);padding:var(--s-400) 0;border-top:1px solid var(--line-2)}
 .depth b{flex:none;color:var(--accent-text)}
@@ -636,7 +628,7 @@ html.motion-off .tagline-text .tw{opacity:1}
 .hero-text{width:min(600px,58%)}
 .hero h1{font-size:6.5vw}
 .rail .bound{flex-wrap:wrap;justify-content:center;gap:var(--s-50) var(--s-300)}
-.split,.ledger,.contact{gap:var(--s-600)}
+.split,.contact{gap:var(--s-600)}
 .tour-shell{grid-template-columns:200px minmax(0,1fr);gap:var(--s-400)}
 .library{grid-template-columns:200px 1fr;gap:var(--s-500)}
 .endgrid{gap:var(--s-400)}
@@ -671,7 +663,7 @@ html.nav-open{overflow:hidden}
 .beacon span{font-size:12px;padding:var(--s-50) var(--s-75)}
 .rail .bound{display:grid;grid-template-columns:repeat(3,1fr);gap:0 var(--s-100);padding-block:var(--s-100)}
 .rail a{justify-content:center}
-.split,.ledger,.contact,.team{grid-template-columns:1fr;gap:var(--s-500)}
+.split,.contact,.team{grid-template-columns:1fr;gap:var(--s-500)}
 .ai-section .split{grid-template-columns:.78fr 1.22fr;gap:var(--s-400)}
 .ai-form canvas{width:132%}
 .ai-word{font-size:48px;line-height:48px}
@@ -693,7 +685,7 @@ html.nav-open{overflow:hidden}
 .sources-head{flex-direction:column;align-items:flex-start;gap:var(--s-75)}
 .endgrid{grid-template-columns:1fr 1fr;gap:var(--s-500)}
 .endgrid>div{grid-column:1/-1}
-.ledger>div:first-child,.contact>div:first-child{position:static}
+.contact>div:first-child{position:static}
 .intro .lede{max-width:70%}
 .illustrated .lede{max-width:52%}
 .intro.illustrated h1{max-width:56%;font-size:5.45vw}
