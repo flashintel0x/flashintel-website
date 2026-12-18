@@ -493,6 +493,20 @@ html[data-theme=light] .foot-mark:after{background:linear-gradient(100deg,transp
 .lvl-tag{color:var(--accent-text);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .lvl h3,.lvl p,.ticks,.mod .textlink{margin-top:var(--s-100)}
 .mod .textlink{margin-top:var(--s-300)}
+.mod-head .textlink{margin:0 0 var(--s-300)}
+.mod-head p:has(+.textlink){margin-bottom:var(--s-150)}
+.feats details p+p{padding-top:0}
+.feats details .textlink{margin:0}
+.svc-intro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding-block:clamp(64px,8vw,140px)}
+.svc-intro>div,.svc-case,.svc-links{min-width:0;overflow-wrap:anywhere}
+.svc-intro h1{font-size:clamp(38px,4.35vw,76px);line-height:1.08;text-wrap:balance}
+.svc-intro .lede{max-width:52ch}
+.svc-case{padding:clamp(24px,3vw,52px);background:linear-gradient(145deg,var(--accent-soft),transparent 75%),var(--surface);border:1px solid var(--line-3);border-radius:22px}
+.svc-case h2,.svc-intro+.depth h2{font-size:clamp(26px,2.4vw,42px);line-height:1.18}
+.svc-case p,.svc-intro+.depth .lede{color:var(--text-2);margin-top:20px;font-size:17px;line-height:1.6}
+.svc-links .textlink{display:flex;justify-content:space-between;border-top:1px solid var(--line-2);padding-block:16px;font-size:16px}
+.svc-links svg,.svc-intro svg{flex:none}
+@media(max-width:850px){.svc-intro{grid-template-columns:100%;gap:36px;padding-block:48px}}
 .ticks li{margin-bottom:var(--s-75);padding-left:var(--s-300);position:relative}
 .ticks li:before{content:"";position:absolute;left:0;top:9px;width:10px;height:2px;border-radius:2px;background:var(--accent)}
 .switches{display:flex;flex-wrap:wrap;gap:var(--s-75);padding:var(--s-50);border:1px solid var(--line-2);border-radius:12px;background:var(--surface);width:fit-content;max-width:100%}

@@ -13,6 +13,7 @@ import {createHash} from 'node:crypto';
 import {icons,small,badges} from './src/icons.mjs';
 import {phosphor} from './src/phosphor.mjs';
 import {countries} from './src/countries.mjs';
+import {servicePages} from './src/services.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),src=path.join(root,'src'),out=path.join(root,'dist');
 const PROD=process.argv.includes('--prod');
 // Clean addresses (/about instead of /about.html) in the public build: Cloudflare Pages, Netlify and GitHub Pages serve
@@ -35,11 +36,17 @@ const header=read('partials/header.html'),footer=read('partials/footer.html');
 const sharedShots=new Set([...read('pages/solutions.html').matchAll(/product\/(tour-[\w-]+\.webp)/g)].map(m=>m[1]));
 fs.rmSync(out,{recursive:true,force:true});fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!path.basename(f).startsWith('tour-')||sharedShots.has(path.basename(f))});
 const pages=fs.readdirSync(path.join(src,'pages')).filter(f=>f.endsWith('.html'));
+const services=servicePages(read('pages/platform.html'),esc);
+for(const file of services.pages.keys()){
+ if(pages.includes(file))throw Error('Duplicate page '+file);
+ pages.push(file);
+}
 // Cache busting: assets are cached for an hour, so the stylesheet and script links carry a short content hash.
 const ver=f=>createHash('sha1').update(fs.readFileSync(path.join(root,'public',f))).digest('hex').slice(0,10);
 const cssV=ver('assets/css/site.css'),jsV=ver('assets/js/site.js'),themeV=ver('assets/js/theme.js');
 for(const file of pages){
- const raw=read('pages/'+file),m=/^<!--meta (\{[\s\S]*?\})-->\s*/.exec(raw);if(!m)throw new Error(file+': missing meta comment');
+ const raw=file==='platform.html'?services.platform:services.pages.get(file)??read('pages/'+file);
+ const m=/^<!--meta (\{[\s\S]*?\})-->\s*/.exec(raw);if(!m)throw new Error(file+': missing meta comment');
  const meta=JSON.parse(m[1]),body=raw.slice(m[0].length),url=(SITE_URL||'')+'/'+pageUrl(file);
  const head=`<!doctype html>
 <html lang="en" class="no-js">
