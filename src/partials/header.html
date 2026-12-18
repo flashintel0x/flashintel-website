@@ -1,60 +1,16 @@
-<a class="skip button-sm" href="#main">Skip to content</a>
-<div class="announce body-6" id="announce" role="region" aria-label="Announcement">
-  <span>Take a tour of the FlashIntel platform and see each module at work.</span>
-  <a class="button-sm" href="/#tour">Start the tour</a>
-  <button type="button" id="announce-close" aria-label="Dismiss announcement">{{i:close}}</button>
-</div>
-<header class="site-head">
-  <div class="bar">
-    <a class="brand" href="/" aria-label="FlashIntel home"><svg class="mark" viewBox="0 0 280 256" aria-hidden="true"><use href="/assets/img/flashintel-symbol.svg#flashintel-f"/></svg><svg class="word" viewBox="0 0 865 104" aria-hidden="true"><use href="/assets/img/flashintel-wordmark.svg#flashintel-wordmark"/></svg></a>
-    <nav class="nav-links title-4" aria-label="Main">
-      <div class="has-menu">
-        <a href="/platform.html" data-nav="platform">Platform{{i:chev}}</a>
-        <div class="mega" aria-label="Platform areas">
-          <a href="/platform.html#attack-surface"><span class="ico">{{icon:globe}}</span><div><span class="title-4">Attack surface</span><span class="caption-5 muted">Assets, ports and vulnerabilities</span></div></a>
-          <a href="/platform.html#dark-web"><span class="ico">{{icon:shield}}</span><div><span class="title-4">Dark web intelligence</span><span class="caption-5 muted">Leaks, breaches and chatter</span></div></a>
-          <a href="/platform.html#fraud"><span class="ico">{{icon:card}}</span><div><span class="title-4">Fraud intelligence</span><span class="caption-5 muted">Phishing, cards and fake apps</span></div></a>
-          <a href="/platform.html#threat-intelligence"><span class="ico">{{icon:trend}}</span><div><span class="title-4">Threat intelligence</span><span class="caption-5 muted">Actors, CVEs and the landscape</span></div></a>
-          <a href="/platform.html#ransomware"><span class="ico">{{icon:lock}}</span><div><span class="title-4">Ransomware intelligence</span><span class="caption-5 muted">Groups, victims and methods</span></div></a>
-          <a href="/platform.html#investigation"><span class="ico">{{icon:search}}</span><div><span class="title-4">Investigation and response</span><span class="caption-5 muted">OSINT, lookup and sandbox</span></div></a>
-          <a class="all title-4" href="/platform.html"><span>See every module</span>{{i:arrow}}</a>
-        </div>
-      </div>
-      <div class="has-menu">
-        <a href="/solutions.html" data-nav="solutions">Solutions{{i:chev}}</a>
-        <div class="mega cols" aria-label="Solutions">
-          <div>
-            <p class="mh caption-3">By threat</p>
-            <a class="body-6" href="/platform.html#ransomware">Ransomware intelligence</a>
-            <a class="body-6" href="/platform.html#fraud">Phishing and brand abuse</a>
-            <a class="body-6" href="/platform.html#attack-surface">Exposure management</a>
-            <a class="body-6" href="/platform.html#dark-web">Breach and credential exposure</a>
-            <a class="body-6" href="/platform.html#threat-intelligence">Vulnerability intelligence</a>
-            <a class="body-6" href="/platform.html#investigation">Investigations</a>
-          </div>
-          <div>
-            <p class="mh caption-3">By team</p>
-            <a class="body-6" href="/solutions.html">Security operations</a>
-            <a class="body-6" href="/solutions.html">Threat intelligence</a>
-            <a class="body-6" href="/solutions.html">Fraud and brand protection</a>
-            <a class="body-6" href="/solutions.html">Investigators</a>
-            <a class="body-6" href="/solutions.html">CISOs and risk leaders</a>
-            <a class="body-6" href="/solutions.html">Managed security providers</a>
-          </div>
-          <a class="all title-4" href="/solutions.html"><span>See all solutions</span>{{i:arrow}}</a>
-        </div>
-      </div>
-      <a href="/about.html" data-nav="about">About</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn-ghost button-sm" href="/contact.html" data-nav="contact">Contact us</a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-<div class="panel" id="panel" aria-label="Menu" hidden>
-  <a class="heading-5" href="/platform.html" data-nav="platform">Platform</a>
-  <a class="heading-5" href="/solutions.html" data-nav="solutions">Solutions</a>
-  <a class="heading-5" href="/about.html" data-nav="about">About</a>
-  <a class="btn btn-ghost btn-lg button-md" href="/contact.html" data-nav="contact">Contact us</a>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="headrow"><a class="brand" href="/" aria-label="FlashIntel home"><svg class="mark" viewBox="0 0 280 256" aria-hidden="true"><use href="/assets/img/flashintel-symbol.svg#flashintel-f"/></svg><svg class="word" viewBox="0 0 865 104" aria-hidden="true"><use href="/assets/img/flashintel-wordmark.svg#flashintel-wordmark"/></svg></a>
+<nav id="navigation" aria-label="Main">
+<div class="menu"><button type="button" aria-expanded="false" aria-controls="products" data-nav="platform">Platform {{i:chev}}</button>
+<div id="products" class="sub" hidden><a class="all" href="/platform.html">Platform overview {{i:arrow}}</a><a href="/platform.html#attack-surface">{{icon:globe}}Attack surface</a><a href="/platform.html#dark-web">{{icon:shield}}Dark web intelligence</a><a href="/platform.html#fraud">{{icon:card}}Fraud intelligence</a><a href="/platform.html#threat-intelligence">{{icon:trend}}Threat intelligence</a><a href="/platform.html#ransomware">{{icon:lock}}Ransomware intelligence</a><a href="/platform.html#investigation">{{icon:search}}Investigation &amp; response</a><a href="/platform.html#workflow">{{icon:grid}}Workspace &amp; governance</a></div></div>
+<div class="menu"><button type="button" aria-expanded="false" aria-controls="applications" data-nav="solutions">Solutions {{i:chev}}</button>
+<div id="applications" class="sub wide" hidden><a class="all" href="/solutions.html">All solutions {{i:arrow}}</a><div class="sub-cols"><div class="sub-group"><span class="sub-label">By threat</span><a href="/platform.html#ransomware">Ransomware intelligence</a><a href="/platform.html#fraud">Phishing and brand abuse</a><a href="/platform.html#attack-surface">Exposure management</a><a href="/platform.html#dark-web">Breach and credential exposure</a><a href="/platform.html#threat-intelligence">Vulnerability intelligence</a><a href="/platform.html#investigation">Investigations</a></div><div class="sub-group"><span class="sub-label">By team</span><a href="/solutions.html#soc">Security operations</a><a href="/solutions.html#intel">Cyber Threat Intelligence</a><a href="/solutions.html#brand">Fraud &amp; brand protection</a><a href="/solutions.html#investigators">Investigators</a><a href="/solutions.html#leaders">CISOs &amp; risk leaders</a><a href="/solutions.html#providers">Managed security providers</a></div></div></div></div>
+<a href="/#flash-ai" class="ainav"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2Q11 12 20 13Q11 14 10 24Q9 14 0 13Q9 12 10 2M20 0Q20 5 25 5Q20 6 20 11Q19 6 15 5Q19 5 20 0"/></svg> Flash AI</a>
+<a href="/security.html" data-nav="security">Security</a><a href="/about.html" data-nav="about">About</a>
+<a class="button nav-cta" href="/contact.html">Contact us {{i:arrow}}</a>
+</nav>
+<div class="head-actions"><button class="theme-toggle needs-js" type="button" role="switch" aria-checked="false" aria-label="Light theme" title="Light theme" data-theme-toggle><span class="tt-track" aria-hidden="true"><span class="tt-icon tt-moon">{{i:moon}}</span><span class="tt-icon tt-sun">{{i:sun}}</span><span class="tt-knob"></span></span></button>
+<a class="button small" href="/contact.html" data-nav="contact">Contact us {{i:arrow}}</a>
+<button class="mobile-toggle" aria-controls="navigation" aria-expanded="false" type="button"><span class="sr">Menu</span><b></b><b></b></button></div>
+</div></header>
+<noscript><style>.mobile-toggle{display:none!important}.mast{position:relative!important}#navigation{display:flex!important;position:static!important;flex-wrap:wrap;flex-direction:row!important;height:auto!important;padding:10px!important;opacity:1!important;visibility:visible!important;transform:none!important}.headrow{flex-wrap:wrap;height:auto!important}.menu>button{display:none}.sub[hidden]{display:block!important;position:static!important;background:none;box-shadow:none;width:auto;border:none;padding:0}.sub a:not(.all){display:none}.sub .all{border:none;margin:0;padding:0}.needs-js{display:none!important}.nav-cta{display:none!important}</style></noscript>

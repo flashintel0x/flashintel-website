@@ -11,6 +11,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {icons,small,badges} from './src/icons.mjs';
+import {phosphor} from './src/phosphor.mjs';
 import {countries} from './src/countries.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),src=path.join(root,'src'),out=path.join(root,'dist');
 const PROD=process.argv.includes('--prod');
@@ -30,11 +31,13 @@ if(CONTACT_EMAIL&&!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(CONTACT_EMAIL))thr
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const read=f=>fs.readFileSync(path.join(src,f),'utf8');
 const header=read('partials/header.html'),footer=read('partials/footer.html');
-fs.rmSync(out,{recursive:true,force:true});fs.cpSync(path.join(root,'public'),out,{recursive:true});
+// Keep standalone solution illustrations. The dormant viewer lives in src/partials/tour.html.
+const sharedShots=new Set([...read('pages/solutions.html').matchAll(/product\/(tour-[\w-]+\.webp)/g)].map(m=>m[1]));
+fs.rmSync(out,{recursive:true,force:true});fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!path.basename(f).startsWith('tour-')||sharedShots.has(path.basename(f))});
 const pages=fs.readdirSync(path.join(src,'pages')).filter(f=>f.endsWith('.html'));
 // Cache busting: assets are cached for an hour, so the stylesheet and script links carry a short content hash.
 const ver=f=>createHash('sha1').update(fs.readFileSync(path.join(root,'public',f))).digest('hex').slice(0,10);
-const cssV=ver('assets/css/site.css'),jsV=ver('assets/js/site.js');
+const cssV=ver('assets/css/site.css'),jsV=ver('assets/js/site.js'),themeV=ver('assets/js/theme.js');
 for(const file of pages){
  const raw=read('pages/'+file),m=/^<!--meta (\{[\s\S]*?\})-->\s*/.exec(raw);if(!m)throw new Error(file+': missing meta comment');
  const meta=JSON.parse(m[1]),body=raw.slice(m[0].length),url=(SITE_URL||'')+'/'+pageUrl(file);
@@ -49,9 +52,12 @@ ${meta.noindex?'<meta name="robots" content="noindex">\n':''}${SITE_URL&&!meta.n
 <meta property="og:site_name" content="FlashIntel">
 <meta property="og:title" content="${esc(meta.ogTitle||meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
-${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="FlashIntel: see your exposure before attackers do">\n<meta name="twitter:card" content="summary_large_image">\n`:'<meta name="twitter:card" content="summary">\n'}<meta name="theme-color" content="#ffffff">
+${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="FlashIntel: see your exposure before attackers do">\n<meta name="twitter:card" content="summary_large_image">\n`:'<meta name="twitter:card" content="summary">\n'}<meta name="theme-color" content="#050c0f">
+<meta name="color-scheme" content="dark light">
+<script src="/assets/js/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="/assets/img/flashintel-symbol.svg">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/poppins-600.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/poppins.css">
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -59,15 +65,20 @@ ${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-im
 <body data-page="${esc(meta.nav||'')}">
 `;
  let html=head+header+'\n<main id="main" tabindex="-1">\n'+body.trim()+'\n</main>\n'+footer+'</body>\n</html>\n';
- html=html.replaceAll('/assets/css/site.css"','/assets/css/site.css?v='+cssV+'"').replaceAll('/assets/js/site.js"','/assets/js/site.js?v='+jsV+'"');
+ html=html.replaceAll('/assets/css/site.css"','/assets/css/site.css?v='+cssV+'"').replaceAll('/assets/js/site.js"','/assets/js/site.js?v='+jsV+'"').replaceAll('/assets/js/theme.js"','/assets/js/theme.js?v='+themeV+'"');
+ if(file==='index.html'&&SITE_URL){
+  html=html.replace('<main id="main" tabindex="-1">',`<main id="main" tabindex="-1" itemscope itemtype="https://schema.org/WebSite">
+<meta itemprop="name" content="FlashIntel"><link itemprop="url" href="${esc(url)}">`);
+ }
  // Platform links: kept only when the platform has a public address.
  html=PLATFORM_URL?html.replace(/<!--if-platform-->([\s\S]*?)<!--end-platform-->/g,'$1'):html.replace(/<!--if-platform-->[\s\S]*?<!--end-platform-->/g,'');
  html=html.replaceAll('{{PLATFORM_URL}}',esc(PLATFORM_URL)).replaceAll('{{countries}}',countries.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''));
  // Icons: {{icon:name}} (20 unit grid) and {{i:name}} (16 unit grid) expand to inline SVG.
- const svg=(set,vb,cls)=>(_,n)=>{if(!set[n])throw new Error(file+': unknown icon '+n);return `<svg class="${cls}" viewBox="0 0 ${vb} ${vb}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${set[n]}</svg>`;};
+ // Phosphor glyphs (src/phosphor.mjs) win; other names use the older line icons.
+ const svg=(set,vb,cls,ph)=>(_,n)=>{if(ph[n])return `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ph[n]}</svg>`;if(!set[n])throw new Error(file+': unknown icon '+n);return `<svg class="${cls}" viewBox="0 0 ${vb} ${vb}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${set[n]}</svg>`;};
  // Badges: {{badge:name}} expands to a raised teal shape (64 unit grid) with an ink glyph.
  html=html.replace(/\{\{badge:([a-z-]+)\}\}/g,(_,n)=>{const b=badges[n];if(!b)throw new Error(file+': unknown badge '+n);return `<svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="${b.s}" transform="translate(0 3)" fill="#008c75"/><path d="${b.s}" fill="#00d4aa" stroke="#00bf9a" stroke-width="1.5" stroke-linejoin="round"/>${b.g}</svg>`;});
- html=html.replace(/\{\{icon:([a-z-]+)\}\}/g,svg(icons,20,'i')).replace(/\{\{i:([a-z-]+)\}\}/g,svg(small,16,'si'));
+ html=html.replace(/\{\{icon:([a-z-]+)\}\}/g,svg(icons,20,'i',phosphor.icon)).replace(/\{\{i:([a-z-]+)\}\}/g,svg(small,16,'si',phosphor.i));
  // Contact email block: kept only when an address is configured.
  html=CONTACT_EMAIL?html.replace(/<!--if-email-->([\s\S]*?)<!--end-email-->/g,(_,b)=>b.replaceAll('{{CONTACT_EMAIL}}',esc(CONTACT_EMAIL))):html.replace(/<!--if-email-->[\s\S]*?<!--end-email-->/g,'');
  html=CONTACT_EMAIL?html.replace(/<!--if-no-email-->[\s\S]*?<!--end-no-email-->/g,''):html.replace(/<!--if-no-email-->([\s\S]*?)<!--end-no-email-->/g,'$1');
