@@ -10,7 +10,7 @@ const mobile=matchMedia('(max-width: 920px)');
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
 const motion=one('.motion');
 const pauseMark=motion?.innerHTML;
-const playMark=one('.hero .secondary .si')?.outerHTML;
+const playMark='<svg class="si" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
 let paused=reduced.matches;
 const scene=one('.atmosphere');
 function applyMotion(){
@@ -26,6 +26,34 @@ function applyMotion(){
 listen(motion,'click',()=>{paused=!paused;applyMotion()});
 listen(reduced,'change',()=>{paused=reduced.matches;applyMotion()});
 applyMotion();
+
+// Keep the three original sentences readable by assistive technology.
+const message=one('.hero-message');
+if(message){
+  const lines=all('span',message).map(el=>el.textContent);
+  const output=document.createElement('span');
+  output.className='typed-line';
+  output.setAttribute('aria-hidden','true');
+  let line=0, pos=0, timer;
+  function tick(){
+    const text=lines[line];
+    if(pos===text.length){line=(line+1)%lines.length;pos=0}
+    output.textContent=lines[line].slice(0,++pos);
+    timer=setTimeout(tick,pos===lines[line].length?3200:34);
+  }
+  function syncMessage(){
+    clearTimeout(timer);
+    message.classList.toggle('is-typing',!reduced.matches);
+    if(reduced.matches){output.remove();return}
+    if(!output.isConnected)message.append(output);
+    if(!paused&&!document.hidden){
+      timer=setTimeout(tick,pos===lines[line].length?3200:pos?34:450);
+    }
+  }
+  listen(window,'motionchange',syncMessage);
+  listen(document,'visibilitychange',syncMessage);
+  syncMessage();
+}
 
 // Colour theme: dark by default, light on request. theme.js applied the saved choice before the first paint.
 const themeButton=one('[data-theme-toggle]'),themeMeta=one('meta[name="theme-color"]');

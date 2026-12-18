@@ -171,6 +171,11 @@ html[data-theme=light] .theme-toggle:active .tt-knob{transform:translateX(24px) 
 .hero h1 .ln>span{display:inline-block}
 .hero h1 em{color:var(--accent-text)}
 .hero .lede{max-width:520px;color:var(--text-2)}
+.hero-message.is-typing{display:grid}
+.hero-message.is-typing>span{grid-area:1/1;align-self:start}
+.hero-message.is-typing>span:not(.typed-line){opacity:0;pointer-events:none;user-select:none}
+.typed-line::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;margin-right:-4px;vertical-align:-.12em;background:var(--accent-text);animation:message-blink 1s steps(1) infinite}
+@keyframes message-blink{55%{opacity:0}}
 .atmosphere,.scene,.terrain,.terrain img,.points,.scene:after,.sweep{position:absolute;inset:0;width:100%;height:100%}
 .atmosphere{z-index:-1}
 .terrain{transform:translate3d(var(--dx,0),var(--dy,0),0) scale(1.035);transition:transform 1s var(--ease)}
