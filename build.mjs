@@ -66,9 +66,22 @@ ${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-im
 `;
  let html=head+header+'\n<main id="main" tabindex="-1">\n'+body.trim()+'\n</main>\n'+footer+'</body>\n</html>\n';
  html=html.replaceAll('/assets/css/site.css"','/assets/css/site.css?v='+cssV+'"').replaceAll('/assets/js/site.js"','/assets/js/site.js?v='+jsV+'"').replaceAll('/assets/js/theme.js"','/assets/js/theme.js?v='+themeV+'"');
- if(file==='index.html'&&SITE_URL){
-  html=html.replace('<main id="main" tabindex="-1">',`<main id="main" tabindex="-1" itemscope itemtype="https://schema.org/WebSite">
-<meta itemprop="name" content="FlashIntel"><meta itemprop="alternateName" content="FlashIntel Platform"><link itemprop="url" href="${esc(url)}">`);
+ if(SITE_URL && ['index.html','platform.html','about.html'].includes(file)){
+  const home=esc(SITE_URL)+'/';
+  const type={'index.html':'WebSite','about.html':'AboutPage','platform.html':'WebApplication'}[file];
+  const name=type==='WebSite'?'FlashIntel':type==='WebApplication'?'FlashIntel Platform':'About FlashIntel';
+  const relation=type==='AboutPage'?'mainEntity':'publisher';
+  html=html.replace('<main id="main" tabindex="-1">',`<main id="main" tabindex="-1" itemscope itemtype="https://schema.org/${type}">
+<meta itemprop="name" content="${name}"><link itemprop="url" href="${esc(url)}">
+<meta itemprop="description" content="${esc(meta.description)}">
+${type==='WebSite'?'<meta itemprop="alternateName" content="FlashIntel Platform">':''}
+${type==='WebApplication'?'<meta itemprop="applicationCategory" content="SecurityApplication">':''}
+<div hidden itemprop="${relation}" itemscope itemtype="https://schema.org/Organization" itemid="${home}#organization">
+<meta itemprop="name" content="FlashIntel">
+<meta itemprop="description" content="FlashIntel is a cybersecurity software company based in Egypt.">
+<link itemprop="url" href="${home}">
+<link itemprop="logo" href="${home}assets/img/apple-touch-icon.png">
+</div>`);
  }
  // Platform links: kept only when the platform has a public address.
  html=PLATFORM_URL?html.replace(/<!--if-platform-->([\s\S]*?)<!--end-platform-->/g,'$1'):html.replace(/<!--if-platform-->[\s\S]*?<!--end-platform-->/g,'');
