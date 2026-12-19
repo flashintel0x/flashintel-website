@@ -1234,3 +1234,35 @@ html[data-theme=light] :is([data-page=home],[data-page=platform]) #engine :is(em
  :is([data-page=home],[data-page=platform]) .signal-list,:is([data-page=home],[data-page=platform]) .signal-list:last-child{--travel:1.2px;--lift:2px}
  :is([data-page=home],[data-page=platform]) .signal-list:last-child{--travel:-1.2px}
 }
+
+/* Ask Flash AI as a chat window */
+.ask{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ask .ask-head{margin:0;padding:14px 20px;align-items:center;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
+.ask .ask-head small:first-child{display:flex;align-items:center;gap:10px}
+.ask-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);animation:askLive 2.4s ease-in-out infinite}
+@keyframes askLive{50%{box-shadow:0 0 0 6px transparent}}
+.ask .ask-out{display:flex;flex-direction:column;gap:12px;margin:0;border:0;padding:20px;min-height:270px}
+.ask .ask-out[hidden]{display:none}
+.ask .ask-q{display:block;align-self:flex-end;max-width:85%;margin:0;padding:10px 14px;border:1px solid var(--accent-text);border-radius:16px 16px 4px 16px;background:var(--accent-soft);color:var(--text);font-size:15px;line-height:1.5}
+.ask .ask-q:before{display:none}
+.ask .ask-a{align-self:flex-start;max-width:92%;margin:0;padding:12px 16px;border:1px solid var(--line-2);border-radius:16px 16px 16px 4px;background:var(--surface-2);font-size:15px;line-height:1.6}
+.ask .ask-a:before{display:block;width:auto;margin-bottom:4px;font-size:11px;line-height:16px}
+.ask .ask-cite{margin:-4px 0 0 6px;font-size:12px}
+.ask .ask-cite:empty{display:none}
+.ask-suggest{display:block;padding:14px 20px 8px;border-top:1px solid var(--line-2);color:var(--text-3);font:500 11px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ask .ask-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.ask .ask-chips button{width:auto;border-radius:999px;padding:7px 14px;font-size:13px;line-height:1.4}
+.ask .ask-chips button svg{display:none}
+.ask-compose{display:flex;align-items:center;gap:12px;margin:0 20px 20px;padding:8px 8px 8px 16px;border:1px solid var(--line-3);border-radius:14px;background:var(--bg-2);color:var(--text-3);font-size:14px}
+.ask-compose span{flex:1}
+.ask-compose b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
+.ask-compose svg{width:16px;height:16px}
+@media(max-width:690px){
+ .ask .ask-head{padding:12px 16px}
+ .ask .ask-out{padding:16px;min-height:330px}
+ .ask .ask-q,.ask .ask-a{max-width:100%;font-size:14px}
+ .ask-suggest{padding:12px 16px 8px}
+ .ask .ask-chips{padding:0 16px 12px}
+ .ask .ask-chips button{font-size:12px}
+ .ask-compose{margin:0 16px 16px}
+}
