@@ -32,9 +32,10 @@ if(CONTACT_EMAIL&&!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(CONTACT_EMAIL))thr
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const read=f=>fs.readFileSync(path.join(src,f),'utf8');
 const header=read('partials/header.html'),footer=read('partials/footer.html');
-// Keep standalone solution illustrations. The dormant viewer lives in src/partials/tour.html.
-const sharedShots=new Set([...read('pages/solutions.html').matchAll(/product\/(tour-[\w-]+\.webp)/g)].map(m=>m[1]));
-fs.rmSync(out,{recursive:true,force:true});fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>!path.basename(f).startsWith('tour-')||sharedShots.has(path.basename(f))});
+// Keep work-in-progress product captures out of both preview and production.
+const privateShots=path.join(root,'public','assets','img','product');
+fs.rmSync(out,{recursive:true,force:true});
+fs.cpSync(path.join(root,'public'),out,{recursive:true,filter:f=>f!==privateShots});
 const pages=fs.readdirSync(path.join(src,'pages')).filter(f=>f.endsWith('.html'));
 const services=servicePages(read('pages/platform.html'),esc);
 for(const file of services.pages.keys()){
@@ -71,7 +72,7 @@ ${SITE_URL?`<meta property="og:image" content="${esc(SITE_URL)}/assets/img/og-im
 </head>
 <body data-page="${esc(meta.nav||'')}">
 `;
- let html=head+header+'\n<main id="main" tabindex="-1">\n'+body.trim()+'\n</main>\n'+footer+'</body>\n</html>\n';
+ let html=head+header+'\n<main id="main" tabindex="-1">\n'+ '<div class="sky" aria-hidden="true"><i></i></div>' +body.trim().replace('<!--closing-->',read('partials/closing.html'))+'\n</main>\n'+footer+'</body>\n</html>\n';
  html=html.replaceAll('/assets/css/site.css"','/assets/css/site.css?v='+cssV+'"').replaceAll('/assets/js/site.js"','/assets/js/site.js?v='+jsV+'"').replaceAll('/assets/js/theme.js"','/assets/js/theme.js?v='+themeV+'"');
  if(SITE_URL && ['index.html','platform.html','about.html'].includes(file)){
   const home=esc(SITE_URL)+'/';

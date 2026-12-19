@@ -1,7 +1,6 @@
 <!--meta {"title": "FlashIntel Platform | AI-Powered Cyber Threat Intelligence", "description": "The FlashIntel Platform combines AI-powered threat intelligence, dark web monitoring, attack surface management, and brand protection to help you act faster.", "nav": "home"}-->
 <section class="hero" aria-labelledby="hero-title">
-<div class="atmosphere"><div class="scene"><div class="terrain"><img src="/assets/img/terrain.webp" srcset="/assets/img/terrain-small.webp 1056w, /assets/img/terrain.webp 1540w, /assets/img/terrain-xl.webp 2200w" sizes="(max-width: 690px) 171vw, 100vw" width="2200" height="1300" fetchpriority="high" alt=""><div class="sweep"></div></div></div>
-<div class="points needs-js" aria-label="Sample signals" role="group">
+<div class="atmosphere"><div class="scene"><div class="sphere"><img src="/assets/img/orbit.webp" width="1720" height="1720" fetchpriority="high" alt=""><svg viewBox="-500 -500 1000 1000" aria-hidden="true"><g transform="rotate(-24)"><ellipse rx="540" ry="108" fill="none" stroke="#7cffe7" stroke-width="1" opacity=".44"/><circle r="4" fill="white" class="satellite" style="offset-path:ellipse(540px 108px at 50% 50%);animation-delay:-3s"/></g><g transform="rotate(-39)"><ellipse rx="593" ry="156" fill="none" stroke="#7cffe7" stroke-width="1" opacity=".44"/><circle r="4" fill="white" class="satellite" style="offset-path:ellipse(593px 156px at 50% 50%);animation-delay:-11s"/></g><g transform="rotate(13)"><ellipse rx="646" ry="204" fill="none" stroke="#7cffe7" stroke-width="1" opacity=".44"/><circle r="4" fill="white" class="satellite" style="offset-path:ellipse(646px 204px at 50% 50%);animation-delay:-19s"/></g></svg></div></div><div class="points needs-js" aria-label="Sample signals" role="group">
 <button type="button" data-signal="0" class="beacon b0" aria-expanded="false" aria-controls="finding"><i></i><span>Exposed asset</span></button>
 <button type="button" data-signal="1" class="beacon b1" aria-expanded="false" aria-controls="finding"><i></i><span>Brand impersonation</span></button>
 <button type="button" data-signal="2" class="beacon b2" aria-expanded="false" aria-controls="finding"><i></i><span>Supplier risk</span></button>
@@ -16,25 +15,86 @@
 <h1 id="hero-title"><span class="ln"><span>See hidden</span></span> <span class="ln"><span>threats before</span></span> <span class="ln"><span><em>they strike.</em></span></span></h1>
 <p class="lede hero-message"><span>The FlashIntel Platform combines AI-powered threat intelligence, dark web monitoring, attack surface management, and brand protection.</span> <span>Spot exposed assets, leaked credentials, and impersonation attempts.</span> <span>See the evidence and know what to fix first.</span></p>
 <div class="actions"><a class="button" href="/contact.html">Request a demo {{i:arrow}}</a><a class="button secondary" href="/platform.html">Explore the platform {{i:arrow}}</a></div></div>
-<div class="hero-base"><a class="scroll" href="#how">{{i:arrow}} Scroll to explore</a><div class="readout"><span class="live" aria-hidden="true"></span><span>Threat landscape <b>/</b> Demo</span><button type="button" class="motion needs-js" aria-label="Pause motion">{{i:pause}}</button></div></div>
+<div class="hero-base"><a class="scroll" href="#sources">{{i:arrow}} Scroll to explore</a><div class="readout"><span class="live" aria-hidden="true"></span><span>Threat orbit <b>/</b> Demo</span><button type="button" class="motion needs-js" aria-label="Pause motion">{{i:pause}}</button></div></div>
 </div>
 <aside id="finding" hidden><button type="button" aria-label="Close signal" class="dismiss">{{i:close}}</button><small>Sample finding</small><h3></h3><p></p><a class="textlink" href="/platform.html">Explore capability {{i:arrow}}</a></aside>
-</section><nav class="rail" aria-label="Explore capabilities"><div class="bound"><a href="/platform.html#attack-surface">{{icon:globe}}Attack surface</a><a href="/platform.html#dark-web">{{icon:shield}}Dark web</a><a href="/platform.html#threat-intelligence">{{icon:trend}}Threat intelligence</a><a href="/platform.html#fraud">{{icon:card}}Brand protection</a><a href="/platform.html#ransomware">{{icon:lock}}Ransomware</a><a href="/platform.html#investigation">{{icon:search}}Investigation</a></div></nav><section class="sources" aria-labelledby="sources-title"><div class="bound sources-head"><h2 id="sources-title" class="kicker">Source types FlashIntel can collect from</h2><small>Availability depends on your configured providers</small></div><div class="marquee"><ul class="track"><li>Dark web forums</li><li>Ransomware leak sites</li><li>Telegram channels</li><li>Infostealer logs</li><li>Lookalike domains</li><li>Exposed services</li><li>Subdomains</li><li>CVE records</li><li>Known exploited vulnerabilities</li></ul><ul class="track" aria-hidden="true"><li>Dark web forums</li><li>Ransomware leak sites</li><li>Telegram channels</li><li>Infostealer logs</li><li>Lookalike domains</li><li>Exposed services</li><li>Subdomains</li><li>CVE records</li><li>Known exploited vulnerabilities</li></ul></div><div class="marquee reverse"><ul class="track"><li>Threat actor profiles</li><li>Indicator feeds</li><li>MISP</li><li>Security news</li><li>Supplier claims</li><li>Phishing reports</li><li>Malware samples</li><li>Breach datasets</li></ul><ul class="track" aria-hidden="true"><li>Threat actor profiles</li><li>Indicator feeds</li><li>MISP</li><li>Security news</li><li>Supplier claims</li><li>Phishing reports</li><li>Malware samples</li><li>Breach datasets</li></ul></div></section><section id="how" class="case section"><div class="bound split"><div>
+</section><nav class="rail" aria-label="Explore capabilities"><div class="bound"><a href="/platform.html#attack-surface">{{icon:globe}}Attack surface</a><a href="/platform.html#dark-web">{{icon:shield}}Dark web</a><a href="/platform.html#threat-intelligence">{{icon:trend}}Threat intelligence</a><a href="/platform.html#fraud">{{icon:card}}Brand protection</a><a href="/platform.html#ransomware">{{icon:lock}}Ransomware</a><a href="/platform.html#investigation">{{icon:search}}Investigation</a></div></nav><section class="funnel" id="sources" aria-labelledby="sources-heading">
+<div class="bound"><div class="kicker">Intelligence sources</div>
+<h2 id="sources-heading">From source to <em>signal.</em></h2>
+<p>Explore the layers FlashIntel connects to uncover threats to your organization.</p>
+<div class="layers"><div class="depths">
+<details name="depth" open><summary>{{icon:globe}}Surface &amp; Open Web{{i:chev}}</summary><p>Ransomware DLS sites, leak forums, marketplaces, access brokers, and onion mirrors across 30+ languages.</p></details>
+<details name="depth"><summary>{{icon:search}}Deep Web &amp; Encrypted Channels{{i:chev}}</summary><p>Private Telegram groups, invite-only forums, and encrypted messaging channels monitored 24/7 for threat signals.</p></details>
+<details name="depth"><summary>{{icon:shield}}Dark Web &amp; Underground{{i:chev}}</summary><p>Comprehensive coverage of dark web marketplaces, carding shops, and underground forums.</p></details>
+<details name="depth"><summary>{{icon:trend}}Network Telemetry{{i:chev}}</summary><p>Real-time passive DNS, BGP routing anomalies, and honeypot sensor data across global infrastructure.</p></details>
+<details name="depth"><summary>{{icon:grid}}Honeypot &amp; Sensor Grid{{i:chev}}</summary><p>Globally distributed honeypots capturing zero-day exploits and novel attack patterns before they reach production.</p></details></div>
+<svg class="ice" viewBox="0 0 500 422" aria-hidden="true">
+<defs>
+ <linearGradient id="shore" x1="0" x2="500" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <linearGradient id="swell" x1="0" x2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#00a996"/><stop offset=".34" stop-color="#18f3c5"/><stop offset=".5" stop-color="#efffff"/><stop offset=".66" stop-color="#1bfcd2"/><stop offset="1" stop-color="#009984"/></linearGradient>
+ <mask id="softEnds"><rect width="500" height="400" fill="url(#shore)"/></mask>
+ <path id="signalWave" d="M-62 0 q14 -13 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 "/>
+<clipPath id="ridgeTop"><rect width="500" height="159"/></clipPath>
+<clipPath id="shallows"><rect y="159" width="500" height="122"/></clipPath>
+<clipPath id="abyss"><rect y="281" width="500" height="141"/></clipPath>
+<image id="ridgeTexture" href="/assets/img/glacier.png" x="74" y="5" width="352" height="409.4" preserveAspectRatio="none"/>
+</defs>
+<g class="peak"><use href="#ridgeTexture" clip-path="url(#ridgeTop)"/></g>
+<g class="mid"><use href="#ridgeTexture" clip-path="url(#shallows)"/></g>
+<g class="deep"><use href="#ridgeTexture" clip-path="url(#abyss)"/></g><g mask="url(#softEnds)" fill="none">
+ <path d="M0 159H500" stroke="url(#swell)" stroke-width="1.7" class="foam"/>
+ <g transform="translate(0 187)" class="swell s0"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 214)" class="swell s1"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 241)" class="swell s2"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 268)" class="swell s3"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 295)" class="swell s4"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 322)" class="swell s5"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g transform="translate(0 349)" class="swell s6"><g class="rolling">
+  <use href="#signalWave" class="ripple"/><use href="#signalWave" class="packet"/>
+ </g></g>
+ <g class="routes"><path d="M42 338H122Q132 338 132 348V363Q132 372 142 372H212M279 375H314L340 362Q348 358 350 367L352 376Q353 383 364 383H475"/>
+ <circle cx="122" cy="338" r="3"/><circle cx="132" cy="363" r="3"/><circle cx="279" cy="375" r="3"/><circle cx="314" cy="375" r="3"/><circle cx="344" cy="362" r="3"/></g>
+</g>
+</svg></div></div></section><section class="sources" aria-labelledby="sources-title"><div class="bound sources-head"><h2 id="sources-title" class="kicker">Source types FlashIntel can collect from</h2><small>Availability depends on your configured providers</small></div><div class="marquee"><ul class="track"><li>Dark web forums</li><li>Ransomware leak sites</li><li>Telegram channels</li><li>Infostealer logs</li><li>Lookalike domains</li><li>Exposed services</li><li>Subdomains</li><li>CVE records</li><li>Known exploited vulnerabilities</li></ul><ul class="track" aria-hidden="true"><li>Dark web forums</li><li>Ransomware leak sites</li><li>Telegram channels</li><li>Infostealer logs</li><li>Lookalike domains</li><li>Exposed services</li><li>Subdomains</li><li>CVE records</li><li>Known exploited vulnerabilities</li></ul></div><div class="marquee reverse"><ul class="track"><li>Threat actor profiles</li><li>Indicator feeds</li><li>MISP</li><li>Security news</li><li>Supplier claims</li><li>Phishing reports</li><li>Malware samples</li><li>Breach datasets</li></ul><ul class="track" aria-hidden="true"><li>Threat actor profiles</li><li>Indicator feeds</li><li>MISP</li><li>Security news</li><li>Supplier claims</li><li>Phishing reports</li><li>Malware samples</li><li>Breach datasets</li></ul></div></section><section class="cosmos section" id="coverage"><div class="bound">
+<div class="kicker">Platform capabilities</div><h2>What do you need to <em>protect?</em></h2>
+<div class="constellations"><article class="intel-types"><small>{{icon:trend}} 01 / Types of Intelligence</small><h3>Threat Intelligence</h3><p>Choose the intelligence you need, from business risks to technical indicators.</p><div>
+<a href="/threat-landscape.html"><b>Strategic</b> Threat landscape {{i:arrow}}</a>
+<a href="/ransomware-tracker.html"><b>Operational</b> Ransomware campaigns {{i:arrow}}</a>
+<a href="/threat-actor-database.html"><b>Tactical</b> Threat actor tactics {{i:arrow}}</a>
+<a href="/indicators-of-compromise.html"><b>Technical</b> Indicators of compromise {{i:arrow}}</a>
+</div></article>
+<article><small>{{icon:lock}} 02 / Underground</small><h3>Dark Web Intelligence</h3><p>Check whether a leaked account belongs to your organization and track mentions of your executives.</p><div><a href="/dark-web-monitoring.html">Dark web monitoring {{i:arrow}}</a><a href="/breach-intelligence.html">Breach intelligence {{i:arrow}}</a><a href="/vip-monitoring.html">VIP monitoring {{i:arrow}}</a></div></article>
+<article><small>{{icon:shield}} 03 / Impersonation</small><h3>Brand Protection</h3><p>Trace fake apps, profiles and login pages back to the brand they imitate.</p><div><a href="/phishing-domain-monitoring.html">Phishing domain monitoring {{i:arrow}}</a><a href="/fake-app-monitoring.html">Fake app monitoring {{i:arrow}}</a><a href="/social-media-monitoring.html">Social media monitoring {{i:arrow}}</a></div></article>
+<article><small>{{icon:globe}} 04 / Exposure</small><h3>Attack Surface</h3><p>Find forgotten portals and exposed services, then identify the systems affected by a new CVE.</p><div><a href="/cyber-asset-discovery.html">Cyber asset discovery {{i:arrow}}</a><a href="/open-port-monitoring.html">Open port monitoring {{i:arrow}}</a><a href="/vulnerability-management.html">Vulnerability management {{i:arrow}}</a><a href="/cve-intelligence.html">CVE intelligence {{i:arrow}}</a></div></article>
+<article><small>{{icon:search}} 05 / Investigation</small><h3>Threat Hunting</h3><p>Hunt for keywords across the dark web, open web and social media. Save the evidence and rerun a hunt to spot new matches.</p><div><a href="/threat-hunting.html">Threat hunting {{i:arrow}}</a><a href="/osint-investigation.html">OSINT investigation {{i:arrow}}</a><a href="/infostealer-investigation.html">Infostealer investigation {{i:arrow}}</a><a href="/threat-lookup.html">Threat lookup {{i:arrow}}</a></div></article>
+<article><small>{{icon:card}} 06 / Operations</small><h3>Security Operations</h3><p>Route findings to an owner, share intelligence and deliver a brief for leadership.</p><div><a href="/security-alerts.html">Security alerts {{i:arrow}}</a><a href="/threat-intelligence-reports.html">Threat intelligence reports {{i:arrow}}</a><a href="/threat-intelligence-api.html">Threat intelligence API {{i:arrow}}</a></div></article></div>
+<a class="textlink" href="/platform.html">Explore all capabilities {{i:arrow}}</a></div></section><section class="tagline" aria-labelledby="tagline-title"><div class="bound"><div class="kicker">Why FlashIntel</div><h2 id="tagline-title" class="tagline-text">From unknown unknowns<br>to <em>known knowns.</em></h2></div></section>
+<!--closing-->
+<section id="how" class="case section"><div class="bound split"><div>
 <div class="kicker">Inside an investigation</div><h2 id="how-title">One claim.<br>How much proof?</h2><p class="lede">A ransomware post names a supplier. Three other reports repeat it. Follow the evidence before you escalate.</p>
 <div class="steps needs-js" role="group" aria-label="Investigation steps">
 <button aria-pressed="true" type="button" data-step="0"><b>01</b>Trace the source {{i:arrow}}</button>
 <button aria-pressed="false" type="button" data-step="1"><b>02</b>Check the identity {{i:arrow}}</button>
 <button aria-pressed="false" type="button" data-step="2"><b>03</b>Decide what to do {{i:arrow}}</button></div></div>
 <div class="case-art glow" data-phase="0"><div class="techline"><span>FI / 024</span><span>Synthetic case</span></div>
-<div class="map" aria-hidden="true"><svg viewBox="0 0 520 275" fill="none">
-<defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#507675" opacity=".47"/></pattern></defs>
-<rect width="520" height="275" fill="url(#dots)"/>
-<g stroke="#38605c"><path d="M100 53 C184 53 169 137 260 137 M100 137H260 M100 221 C184 221 169 137 260 137 M260 137H427"/></g>
-<g stroke="#09e2b5" class="trail"><path d="M100 53 C184 53 169 137 260 137 M100 137H260 M100 221 C184 221 169 137 260 137"/><path d="M260 137H427"/></g>
-<g class="nodes"><circle cx="100" cy="53" r="8"/><circle cx="100" cy="137" r="8"/><circle cx="100" cy="221" r="8"/><circle cx="260" cy="137" r="16"/><circle cx="427" cy="137" r="15"/></g>
-<circle class="tracker" r="32" cx="0" cy="0"/>
-<g fill="#dbecea" font-size="14"><text x="23" y="58">Report 1</text><text x="23" y="142">Report 2</text><text x="23" y="226">Report 3</text><text x="260" y="82" text-anchor="middle">Original post</text><text x="427" y="82" text-anchor="middle">Supplier</text><text x="427" y="191" text-anchor="middle">Vale Transit</text></g></svg></div>
-<div class="explain" aria-live="polite"><h3>Three reports, one source</h3><p>Each report cites the same original post. The claim still needs independent confirmation.</p></div>
+<div class="dossier">
+<div class="dossier-id">{{icon:shield}}<div><small>Supplier review</small><h3>Vale Transit</h3></div><span>Unverified</span></div>
+<div class="ledger l0"><small>01 / Source review</small><div><span>Original leak post</span><b>1 source</b></div><div><span>Published reports</span><b>3 reposts</b></div><div><span>Independent confirmations</span><b>None</b></div></div>
+<div class="ledger l1"><small>02 / Identity review</small><div><span>Name in the post</span><b>Vale Transit</b></div><div><span>Matching suppliers</span><b>2 candidates</b></div><div><span>Domain in the post</span><b>Missing</b></div></div>
+<div class="ledger l2"><small>03 / Response plan</small><div><span>Preserve original post</span><b>Analyst</b></div><div><span>Confirm legal entity</span><b>Procurement</b></div><div><span>Review access risk</span><b>Security</b></div></div>
+</div><div class="explain" aria-live="polite"><h3>Three reports, one source</h3><p>Each report cites the same original post. The claim still needs independent confirmation.</p></div>
 </div></div></section><section id="flow" class="section flow" aria-labelledby="flow-title"><div class="bound">
 <div class="flow-head"><div><div class="kicker">How FlashIntel works</div><h2 id="flow-title">From raw signal<br>to a <em>clear decision.</em></h2></div>
 <p class="lede">Every finding moves through the same four stages, so the next analyst can see where it came from and why it was escalated.</p></div>
@@ -43,13 +103,147 @@
 <li class="glow"><span class="flow-ico">{{icon:search}}</span><b>03</b><h3>Verify</h3><p>Each finding links to the evidence behind it. Claims with a single source stay marked as unconfirmed.</p></li>
 <li class="glow"><span class="flow-ico">{{icon:shield}}</span><b>04</b><h3>Act</h3><p>Assign a reviewer, send alerts to connected tools, export indicators and report from the stored record.</p></li></ol>
 <div class="flow-line" aria-hidden="true"><i></i></div>
-</div></section><section class="tagline" aria-labelledby="tagline-title"><div class="bound"><div class="kicker">Why FlashIntel</div><h2 id="tagline-title" class="tagline-text">From unknown unknowns<br>to <em>known knowns.</em></h2></div></section><section id="flash-ai" class="section ai-section"><div class="bound split">
-<div class="ai-form"><canvas width="680" height="580" aria-hidden="true"></canvas><span class="ai-word">Flash <i>AI</i></span></div>
+</div></section><section class="cosmos section example" id="investigation-example"><div class="bound">
+<div class="kicker">Sample investigation / Brand protection</div><h2>Follow a suspicious <em>link.</em></h2>
+<div class="walk">
+<div class="object-map" aria-hidden="true"><div class="moon"><span class="globe-face"></span></div>
+<span class="way w0">01 / Domain</span><span class="way w1">02 / Evidence</span><span class="way w2">03 / Impact</span><span class="way w3">04 / Response</span></div>
+<div class="records"><details name="example" open><summary><small>01</small>Domain {{i:chev}}</summary><h3>A familiar name with an extra word</h3><p>A customer reports a sign-in link at orbit-pay.example. The brand uses orbit.example. Compare both domains with the list of approved partners.</p><a href="/phishing-domain-monitoring.html">Phishing domain monitoring {{i:arrow}}</a></details><details name="example"><summary><small>02</small>Evidence {{i:chev}}</summary><h3>A copied sign-in page</h3><p>The saved page shows the company logo and a password form. The brand team confirms the site is unaffiliated. Preserve the capture and its timestamp.</p><a href="/fraud-intelligence.html">Fraud intelligence {{i:arrow}}</a></details><details name="example"><summary><small>03</small>Impact {{i:chev}}</summary><h3>Who followed the link?</h3><p>Mail logs show the message reached two inboxes. Delivery alone cannot confirm a stolen account. Check sign-in records and ask each recipient what happened.</p><a href="/investigation-response.html">Investigation response {{i:arrow}}</a></details><details name="example"><summary><small>04</small>Response {{i:chev}}</summary><h3>Close the loop</h3><p>Block the domain, submit the evidence to the hosting provider and record the outcome. Review any accounts with confirmed exposure.</p><a href="/security-alerts.html">Security alerts {{i:arrow}}</a></details></div></div></div></section><section id="flash-ai" class="section ai-section"><div class="bound split">
+<div class="ai-form">
+<svg class="flash-bot" viewBox="0 0 600 560" aria-hidden="true" fill="none">
+<defs>
+ <radialGradient id="fiAura"><stop stop-color="#19ffd1" stop-opacity=".46"/><stop offset=".64" stop-color="#07bda2" stop-opacity=".16"/><stop offset="1" stop-color="#007e77" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fiMetal" x1="0" y1="0" x2=".9" y2=".5"><stop stop-color="#82d5cf"/><stop offset=".18" stop-color="#305058"/><stop offset=".48" stop-color="#142934"/><stop offset=".9" stop-color="#071118"/><stop offset="1" stop-color="#253e47"/></linearGradient>
+ <linearGradient id="fiCrown" x2=".24" y2="1"><stop stop-color="#9ceee7"/><stop offset=".045" stop-color="#43676f"/><stop offset=".36" stop-color="#172f3a"/><stop offset=".86" stop-color="#06121c"/><stop offset="1" stop-color="#356268"/></linearGradient>
+ <linearGradient id="fiEdge" x2=".12" y2="1"><stop stop-color="#baffee"/><stop offset=".42" stop-color="#17d7bf"/><stop offset="1" stop-color="#0c3543"/></linearGradient>
+ <linearGradient id="fiMask" x2="0" y2="1"><stop offset=".71" stop-color="white"/><stop offset=".91" stop-color="#666"/><stop offset="1" stop-color="black"/></linearGradient>
+ <mask id="fiFade"><rect width="600" height="510" fill="url(#fiMask)"/></mask>
+ <radialGradient id="fiGlass" cx=".38" cy="0" r=".91"><stop stop-color="#315361"/><stop offset=".29" stop-color="#0d2630"/><stop offset=".61" stop-color="#020a11"/><stop offset=".96" stop-color="#010509"/><stop offset="1" stop-color="#093239"/></radialGradient>
+ <linearGradient id="fiBeam"><stop stop-color="#00ffc4" stop-opacity="0"/><stop offset=".22" stop-color="#01f9ca"/><stop offset=".5" stop-color="#ecffff"/><stop offset=".78" stop-color="#01f9ca"/><stop offset="1" stop-color="#00ffc4" stop-opacity="0"/></linearGradient>
+ <pattern id="fiFiber" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#75ede3" stroke-opacity=".14"/></pattern>
+ <linearGradient id="fiAlloy" x1=".2" y1="0" x2=".64" y2="1">
+ <stop stop-color="#b6e9e4"/><stop offset=".12" stop-color="#607f8b"/><stop offset=".34" stop-color="#263f50"/><stop offset=".55" stop-color="#0c1c29"/><stop offset=".84" stop-color="#304e5a"/><stop offset="1" stop-color="#070f19"/>
+</linearGradient>
+<linearGradient id="fiTitanium" x2="1" y2=".12"><stop stop-color="#49737b"/><stop offset=".38" stop-color="#122737"/><stop offset=".77" stop-color="#030e18"/><stop offset="1" stop-color="#2a4754"/></linearGradient>
+<g id="fiVane" stroke-linejoin="round">
+ <path d="M191 245L156 202 144 111 162 124 201 188Z" fill="#020d17" stroke="#456775"/>
+ <path d="M148 120L166 161 179 173 174 190 158 184Z" fill="url(#fiAlloy)"/>
+ <path d="M178 206L157 91 194 128 210 169 205 203Z" fill="url(#fiTitanium)" stroke="#456578"/>
+ <path d="M157 91L191 132 198 155 177 137Z" fill="url(#fiAlloy)"/>
+ <path d="M158 96L178 149 188 161 181 180Z" fill="#38eccf" class="fi-lit"/>
+ <path d="M164 109L178 131 189 141" stroke="#e6fff8"/>
+ <path d="M151 179L182 218 177 253 163 245Z" fill="url(#fiMetal)"/>
+ <path d="M157 199L169 216 172 238" stroke="#58fce8" stroke-width="2"/>
+</g>
+<g id="fiShoulder" stroke-linejoin="round">
+ <path d="M12 480L38 367 121 316 148 319 187 385 237 427 198 490Z" fill="#031018" stroke="#2d5662"/>
+ <path d="M17 444L39 367 121 316 146 322 106 363 60 378Z" fill="url(#fiAlloy)" stroke="#55858a"/>
+ <path d="M38 366L119 315 147 321 89 342Z" fill="#74b6bc"/>
+ <path d="M29 418L53 381 108 367 151 328 163 357 116 400 67 412 22 469Z" fill="url(#fiTitanium)" stroke="#355267"/>
+ <path d="M44 395L63 380 106 370 93 382Z" fill="#3bffdc" class="fi-lit"/>
+ <path d="M35 467L74 419 111 410 140 385 157 416 126 455Z" fill="url(#fiAlloy)"/>
+ <path d="M70 441L83 427 117 420 140 403M76 450L91 435 120 429 145 413" stroke="#01141d" stroke-width="5"/>
+ <path d="M139 370L114 284 152 306 194 376 232 415 189 396Z" fill="#071620" stroke="#34606e"/>
+ <path d="M114 284L152 306 193 377 163 349Z" fill="url(#fiAlloy)"/>
+ <path d="M115 285L163 349 144 366Z" fill="url(#fiMetal)"/>
+ <path d="M124 302L155 348 156 360 139 340Z" fill="#008f81"/>
+ <path d="M114 285L154 339" stroke="#b5fff0" stroke-width="1.6"/>
+ <path d="M165 365L200 399 260 421 285 457 245 451 180 414Z" fill="url(#fiAlloy)" stroke="#3c6872"/>
+ <path d="M183 390L212 410 253 424 261 434 213 418Z" fill="#04dab9"/>
+</g>
+<g id="fiCheek" stroke-linejoin="round">
+ <path d="M175 202L189 157 226 120 260 101 240 151 203 180 190 218 192 250 172 239Z" fill="url(#fiTitanium)" stroke="#44717d"/>
+ <path d="M184 175L195 144 245 109 215 143Z" fill="url(#fiAlloy)" stroke="#79adaf"/>
+ <path d="M189 184L221 153 238 152 202 181 190 211Z" fill="#0accb0"/>
+ <path d="M199 181L244 147 276 137 300 153 262 162 233 192 194 217Z" fill="url(#fiAlloy)" stroke="#02151f" stroke-width="2"/>
+ <path d="M202 185L243 155 270 146 233 177Z" fill="#73a0a7" opacity=".5"/>
+ <path d="M194 217L233 192 262 162 272 161 241 198 206 220Z" fill="#060e16" stroke="#41646e"/>
+ <path d="M207 221L253 234 269 245 222 238Z" fill="#23ffcc" class="fi-lit"/>
+ <path d="M213 226L254 237 261 241 224 234Z" fill="#e5ffff"/>
+ <path d="M173 235L202 251 225 287 261 316 269 350 233 328 197 289 178 275Z" fill="url(#fiAlloy)" stroke="#0a1923" stroke-width="2"/>
+ <path d="M186 249L205 271 212 291 193 278Z" fill="#0a1b23"/>
+ <path d="M207 255L231 271 254 278 274 299 260 306 231 287Z" fill="url(#fiMetal)"/>
+ <path d="M216 266L231 283 258 297" stroke="#77ffe3" stroke-width="1.5"/>
+ <path d="M197 293L246 334 255 363 215 339Z" fill="url(#fiTitanium)" stroke="#376573"/>
+ <path d="M218 320L238 338M219 329L242 348M222 339L245 358" stroke="#62878e" stroke-width="2"/>
+ <circle cx="187" cy="259" r="9" fill="#04141b" stroke="#69858e" stroke-width="2"/>
+ <circle cx="187" cy="259" r="4" stroke="#0fffd8"/>
+</g>
+ <g id="fiArmor" stroke-linejoin="round">
+  <path d="M30 493L69 421 164 378 213 317 301 332V506Z" fill="#030a11"/>
+  <path d="M31 483L68 418 154 382 172 395 90 437 59 486Z" fill="url(#fiMetal)" stroke="#244f57"/>
+  <path d="M53 443L68 418 154 382 110 406 76 424Z" fill="#5aeed0"/>
+  <path d="M77 486L105 437 169 405 230 458 255 478Z" fill="url(#fiCrown)"/>
+  <path d="M107 441L164 411 201 442 159 423Z" fill="#090f18"/>
+  <path d="M151 376L144 300 166 305 256 404 300 420 300 478 239 459Z" fill="#050e16" stroke="#29626a"/>
+  <path d="M144 300L161 375 237 453 202 392Z" fill="url(#fiMetal)" stroke="url(#fiEdge)"/>
+  <path d="M164 324L222 407 288 435 287 442 218 412Z" fill="#0b4949"/>
+  <path d="M173 343L220 407 263 426" stroke="#4cf7d4" stroke-width="2" class="fi-lit"/>
+  <path d="M174 267L165 201 174 190 178 141 186 138 190 185 219 210 207 304 189 306Z" fill="url(#fiMetal)" stroke="#2f737a"/>
+  <path d="M172 210L187 199 187 259 180 267Z" fill="#020a11"/>
+  <path d="M178 212L182 209 182 251 178 241Z" fill="#40ffe0" class="fi-lit"/>
+  <path d="M190 204L206 143 243 107 286 95 300 97V176L218 205 205 239Z" fill="url(#fiMetal)" stroke="#4a9296"/>
+  <path d="M193 177L208 141 243 107 268 101 230 128Z" fill="#579093"/>
+  <path d="M197 182L236 134 257 125 230 156Z" fill="#07151e"/>
+  <path d="M188 247L216 293 255 336 300 358V398L260 384 217 346 192 300Z" fill="url(#fiCrown)" stroke="#22565e"/>
+  <path d="M194 277L232 332 278 372 254 367 209 320Z" fill="url(#fiMetal)"/>
+  <path d="M201 303L223 337 259 366 238 357Z" fill="#01090e"/>
+  <path d="M212 331L248 369 263 376" stroke="#2cffd6" class="fi-lit"/>
+  <path d="M244 355l-4 4m11 2-4 4m11 1-4 5m11 0-4 5" stroke="#042527" stroke-width="3"/>
+ </g>
+</defs>
+<circle cx="300" cy="250" r="248" fill="url(#fiAura)"/>
+<g stroke="#34dfc5" stroke-width="1">
+ <circle cx="300" cy="247" r="223" opacity=".22"/>
+ <circle cx="300" cy="247" r="213" stroke-dasharray="1 7" stroke-width="6" opacity=".59"/>
+ <circle cx="300" cy="247" r="195" opacity=".32" stroke-dasharray="72 14 6 15"/>
+ <g class="fi-track"><circle cx="300" cy="247" r="223" stroke-dasharray="94 260 18 430" opacity=".8"/>
+ <circle cx="523" cy="247" r="4" fill="#baffee" class="fi-lit"/><circle cx="77" cy="247" r="3" fill="#baffee"/></g>
+ <path d="M37 247H154M446 247H563M300 8V78M72 166H120L146 192H170M430 192H454L480 166H528" opacity=".5"/>
+ <path d="M32 220V197H55M545 197H568V220M32 274V297H55M545 297H568V274" stroke-width="2"/>
+</g>
+<g mask="url(#fiFade)">
+ <path d="M224 326H376V477H224Z" fill="#041017"/>
+ <g class="fi-vane"><use href="#fiVane"/></g><g transform="translate(600) scale(-1 1)"><g class="fi-vane"><use href="#fiVane"/></g></g>
+ <use href="#fiArmor"/><use href="#fiArmor" transform="translate(600) scale(-1 1)"/>
+ <g class="fi-pauldron"><use href="#fiShoulder"/></g><g transform="translate(600) scale(-1 1)"><g class="fi-pauldron"><use href="#fiShoulder"/></g></g>
+ <path d="M216 168L247 112 276 94H324L353 112 384 168 300 185Z" fill="url(#fiCrown)" stroke="#37565d"/>
+ <path d="M253 125L276 101H324L347 125 324 110H276Z" fill="#96d6db" opacity=".27"/>
+ <path d="M189 211L207 178 240 160 300 151 360 160 393 178 411 211 400 267 370 310 332 347 300 359 268 347 230 310 200 267Z" fill="#01070e" stroke="url(#fiEdge)" stroke-width="2"/>
+ <path d="M197 210L220 179 300 159 380 179 403 210 392 266 359 310 327 338 300 349 273 338 241 310 208 266Z" fill="url(#fiGlass)" stroke="#22444d"/>
+ <path d="M197 210L220 179 300 159 380 179 403 210 392 266 359 310 327 338 300 349 273 338 241 310 208 266Z" fill="url(#fiFiber)"/>
+ <path d="M201 213L222 181 298 162 356 175 301 172 235 189Z" fill="#8de3e2" opacity=".22"/>
+ <path d="M204 234L246 250 275 253M396 234L354 250 325 253" stroke="#0fcbb1" stroke-width="2"/>
+ <path d="M213 240L247 254 267 257M387 240L353 254 333 257" stroke="#13ffcf" stroke-opacity=".36"/>
+ <circle cx="300" cy="250" r="63" fill="url(#fiAura)"/>
+ <circle cx="300" cy="250" r="44" stroke="#30f6cd" stroke-dasharray="1 4" opacity=".52"/>
+ <circle cx="300" cy="250" r="37" stroke="#30f6cd" stroke-dasharray="17 9 54 36" opacity=".7"/>
+ <svg x="272" y="222" width="60" height="55" viewBox="0 0 280 256" fill="#75ffdc" class="fi-lit"><use href="/assets/img/flashintel-symbol.svg#flashintel-f"/></svg>
+ <g class="fi-scan"><rect x="202" y="245" width="196" height="1.4" fill="url(#fiBeam)" class="fi-lit"/></g>
+ <use href="#fiCheek"/><use href="#fiCheek" transform="translate(600) scale(-1 1)"/>
+<path d="M259 102L284 81H316L341 102 329 138 300 177 271 138Z" fill="url(#fiAlloy)" stroke="#5a8993"/>
+<path d="M259 102L277 116 300 177 271 138Z" fill="#122733"/>
+<path d="M341 102L323 116 300 177 329 138Z" fill="#1d3444"/>
+<path d="M282 96L300 86 318 96 300 145Z" fill="url(#fiTitanium)" stroke="#69888c"/>
+<path d="M300 99V135" stroke="#47ffe1" stroke-width="3" class="fi-lit"/>
+<path d="M300 294L324 300 343 328 337 368 317 392H283L263 368 257 328 276 300Z" fill="url(#fiAlloy)" stroke="#497580"/>
+<path d="M272 313L300 303 328 313 318 358 300 371 282 358Z" fill="#071620" stroke="#122531" stroke-width="3"/>
+<path d="M279 317L300 310 321 317 313 350 300 358 287 350Z" fill="url(#fiTitanium)"/>
+<path d="M286 323L291 345M295 320L297 351M305 320L303 351M314 323L309 345" stroke="#020910" stroke-width="4"/>
+<path d="M263 345L280 367 300 378 320 367 337 345 316 383H284Z" fill="url(#fiCrown)"/>
+<path d="M287 383H313" stroke="#2dffdc" stroke-width="2" class="fi-lit"/>
+</g>
+</svg><span class="ai-word">Flash <i>AI</i></span></div>
 <div><div class="kicker">Intelligence with oversight</div><h2>Flash AI works<br>alongside you.</h2>
 <p class="lede">Use Flash AI to interpret findings, navigate the platform and manage your workspace within the permissions of your role.</p>
 <div class="ai-roles"><details open name="roles"><summary>For analysts {{i:plus}}</summary><p>Ask about a finding, then compare draft observations with the file evidence they cite. If the evidence is insufficient, Flash AI can withhold a summary and point you back to the record.</p></details>
 <details name="roles"><summary>For administrators {{i:plus}}</summary><p>Ask about workspace activity and prepare changes to users, alerts, reports or support tickets. Review each proposal before applying it. FlashIntel records approved changes.</p></details>
-<details name="roles"><summary>Research direction {{i:plus}}</summary><p>We plan to test cross-language retrieval for supplier names in Arabic and English, measuring false matches and review time against manual checks.</p></details></div><div class="ask glow needs-js"><div class="ask-head"><small>Try a sample question</small><small class="ask-note">Demo answers</small></div>
-<div class="ask-chips" role="group" aria-label="Sample questions"><button type="button" data-ask="0" aria-pressed="false">Is the supplier claim confirmed?</button><button type="button" data-ask="1" aria-pressed="false">Which exposure should we review first?</button><button type="button" data-ask="2" aria-pressed="false">What should I check before escalating a leak post?</button></div>
+<details name="roles"><summary>Research direction {{i:plus}}</summary><p>We plan to test cross-language retrieval for supplier names in Arabic and English, measuring false matches and review time against manual checks.</p></details></div><div class="ask glow needs-js"><div class="ask-head"><small>Ask Flash AI</small><small class="ask-note">Sample case data</small></div>
+<div class="ask-chips" role="group" aria-label="Sample questions"><button type="button" data-ask="0" aria-pressed="false">Which critical CVE should we patch first, and why? {{i:arrow}}</button><button type="button" data-ask="1" aria-pressed="false">Does this leaked session put an admin account at risk? {{i:arrow}}</button><button type="button" data-ask="2" aria-pressed="false">Can we confirm a ransomware attack on our supplier? {{i:arrow}}</button><button type="button" data-ask="3" aria-pressed="false">Which lookalike domain needs a takedown request today? {{i:arrow}}</button><button type="button" data-ask="4" aria-pressed="false">What should we tell the board about this incident? {{i:arrow}}</button></div>
 <div class="ask-out" aria-live="polite" hidden><p class="ask-q"></p><p class="ask-a"></p><p class="ask-cite"></p></div></div>
-</div></div></section><section class="faq section"><div class="bound split"><div><div class="kicker">FAQ</div><h2 id="faq-title">Before you start.</h2></div><div><details><summary>Who is FlashIntel for? {{i:plus}}</summary><p>Security operations, threat researchers, fraud teams, investigators and risk leaders can work from the same set of records. <a href="/solutions.html">Explore team workflows</a>.</p></details><details><summary>Which sources does it use? {{i:plus}}</summary><p>FlashIntel uses public reporting, authorized imports and connected feeds. Access depends on your subscriptions and configured providers. Unavailable sources stay visible as gaps in coverage.</p></details><details><summary>How is our data protected? {{i:plus}}</summary><p>Role permissions, optional multi-factor authentication, masking and audit history help control how teams access sensitive records.</p></details><details><summary>What does the malware sandbox analyze today? {{i:plus}}</summary><p>Teams can inspect file properties and indicators, review cited observations and assess URLs. The demonstration covers static analysis and does not execute files.</p></details><details><summary>How do we get access? {{i:plus}}</summary><p><a href="/contact.html">Contact our team</a> to discuss your scope and arrange a demonstration.<!--if-platform--> You can also <a href="{{PLATFORM_URL}}/#/register">request access</a>.<!--end-platform--></p></details></div></div></section><section class="closing"><div class="bound"><div><div class="kicker">See FlashIntel in action</div><h2 id="final-title">Bring your hardest<br>threat question.</h2></div><a class="button" href="/contact.html">Request a demo {{i:arrow}}</a></div></section>
+</div></div></section><section class="cosmos section" id="teams"><div class="bound people"><div><div class="kicker">Solutions by role</div><h2>What does your <em>team</em> need to know?</h2><a class="textlink" href="/solutions.html">Explore solutions {{i:arrow}}</a></div>
+<div><a href="/solutions.html#soc"><small>Security operations {{i:arrow}}</small><h3>Which alerts need attention now?</h3><p>Compare new findings with active assets and send high-priority cases to the responder on duty.</p></a><a href="/solutions.html#intel"><small>Threat intelligence {{i:arrow}}</small><h3>Is this campaign relevant to us?</h3><p>Review known targets and compare reported indicators with the activity your team has observed.</p></a><a href="/solutions.html#leaders"><small>Security leadership {{i:arrow}}</small><h3>What changed since our last review?</h3><p>Separate newly exposed services from recurring issues and check which business units still need help.</p></a><a href="/solutions.html#providers"><small>Managed security providers {{i:arrow}}</small><h3>Which clients are affected?</h3><p>Match a shared supplier alert against each client’s dependencies and prepare a separate brief for every affected team.</p></a></div></div></section><section class="faq section"><div class="bound split"><div><div class="kicker">FAQ</div><h2 id="faq-title">Before you start.</h2></div><div><details><summary>Who is FlashIntel for? {{i:plus}}</summary><p>Security operations, threat researchers, fraud teams, investigators and risk leaders can work from the same set of records. <a href="/solutions.html">Explore team workflows</a>.</p></details><details><summary>Which sources does it use? {{i:plus}}</summary><p>FlashIntel uses public reporting, authorized imports and connected feeds. Access depends on your subscriptions and configured providers. Unavailable sources stay visible as gaps in coverage.</p></details><details><summary>How is our data protected? {{i:plus}}</summary><p>Role permissions, optional multi-factor authentication, masking and audit history help control how teams access sensitive records.</p></details><details><summary>What does the malware sandbox analyze today? {{i:plus}}</summary><p>Teams can inspect file properties and indicators, review cited observations and assess URLs. The demonstration covers static analysis and does not execute files.</p></details><details><summary>How do we get access? {{i:plus}}</summary><p><a href="/contact.html">Contact our team</a> to discuss your scope and arrange a demonstration.<!--if-platform--> You can also <a href="{{PLATFORM_URL}}/#/register">request access</a>.<!--end-platform--></p></details></div></div></section><section class="demo-finale" id="demo" aria-labelledby="demo-title">
+<div class="bound"><div class="kicker">FlashIntel demo</div>
+<h2 id="demo-title">See FlashIntel <em>in action.</em></h2>
+<p>Choose a scenario, from a leaked login to a supplier alert. Walk through the evidence with our team.</p>
+<a class="button" href="/contact.html">Request a demo {{i:arrow}}</a></div></section>

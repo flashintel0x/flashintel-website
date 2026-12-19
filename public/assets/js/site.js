@@ -253,49 +253,6 @@ all('.shot img').forEach(img=>{
   const done=()=>img.closest('.shot').classList.add('loaded');
   if(img.complete&&img.naturalWidth)done();else listen(img,'load',done,{once:true});
 });
-// Project the three layers of the analysis graphic only while it is visible.
-const canvas=one('.ai-form canvas');
-if(canvas){
-  const ctx=canvas.getContext('2d');
-  let active=false,id=0,t=0,prev=0,mode=0;
-  function draw(){
-    if(!ctx)return;
-    ctx.clearRect(0,0,680,580);
-    const light=html.dataset.theme==='light';
-    const count=mobile.matches?35:52;
-    for(let j=0;j<count;j++){
-      const k=j/count, angle=k*Math.PI*2, radius=183+38*k;
-      ctx.beginPath();
-      for(let i=0;i<=240;i++){
-        const u=i*Math.PI/120,phase=3*u+t+angle;
-        const wave=Math.sin(phase)*(.52+.33*Math.sin(2*u-t+mode));
-        const r=radius+46*wave,depth=55*Math.cos(phase);
-        const zoom=860/(860-depth);
-        const x=340+zoom*(r*Math.cos(u)*1.12+depth*.34);
-        const y=290+zoom*(r*Math.sin(u)*.89+depth*.55);
-        if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
-      }
-      ctx.strokeStyle=light?'rgba(0,'+Math.round(96+44*k)+','+Math.round(86+30*k)+','+(.16+.5*k)+')':'rgba('+Math.round(20+120*k)+',244,201,'+(.17+.53*k)+')';
-      ctx.lineWidth=j%7===0?1.45:.72;ctx.stroke();
-    }
-  }
-  function animate(now){
-    if(!active||paused||document.hidden){id=0;return}
-    if(now-prev>=48){t+=Math.min(65,now-prev)*.00038;prev=now;draw()}
-    id=requestAnimationFrame(animate);
-  }
-  function sync(){
-    if(id)cancelAnimationFrame(id);id=0;
-    if(!active||document.hidden)return;
-    draw();if(!paused)id=requestAnimationFrame(animate);
-  }
-  all('.ai-roles details').forEach((node,i)=>listen(node,'toggle',()=>{if(node.open){mode=i*2.1;sync()}}));
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
-  else draw();
-  // A theme change redraws only while the graphic is on screen; off screen it is drawn on its next appearance,
-  // so the switch never pays for the first (slow) paint of a canvas nobody can see.
-  listen(window,'motionchange',sync);listen(document,'visibilitychange',sync);listen(window,'themechange',sync);
-}
 const directory=all('.directory a[href^="#"]');
 if(directory.length){
   const sections=directory.map(a=>one(a.hash));
@@ -384,16 +341,10 @@ if(mast){
   listen(window,'scroll',()=>{if(!queued){queued=true;requestAnimationFrame(progress)}},{passive:true});
   listen(window,'resize',progress,{passive:true});
 }
-// Sonar rings behind the final call to action (decoration only).
-all('.closing').forEach(section=>{
-  const rings=document.createElement('div');rings.className='sonar';rings.setAttribute('aria-hidden','true');
-  rings.append(document.createElement('i'),document.createElement('i'),document.createElement('i'));
-  section.prepend(rings);
-});
 // Visibility classes: animations run only while their section is on screen.
 if('IntersectionObserver' in window){
   const seen=new IntersectionObserver(entries=>{for(const e of entries){e.target.classList.toggle('in-view',e.isIntersecting);e.target.classList.toggle('out-of-view',!e.isIntersecting)}});
-  all('.sources,.flow,.closing,.foot').forEach(el=>seen.observe(el));
+  all('.sources,.flow,.closing,.foot,.ai-form').forEach(el=>seen.observe(el));
 }
 // Split text into word spans, keeping <br>, <em> and other inline markup.
 function splitWords(root,cls){
@@ -497,10 +448,32 @@ if(flowSection){
 const ask=one('.ask');
 if(ask){
   const answers=[
-    ['Is the supplier claim confirmed?','Not yet. All three reports cite the same original post, so this is one source, not three. I suggest keeping the claim unverified and asking the supplier to confirm.','Evidence: original post and 3 linked reports'],
-    ['Which exposure should we review first?','Start with the remote desktop service on the sample domain. It answers from the internet and has no owner assigned yet. The admin login page can follow.','Evidence: asset records from the latest scan'],
-    ['What should I check before escalating a leak post?','Check that the post names your organization and not a similar one, compare any sample with your own records, and look for a second independent source. If the evidence is thin, I will say so instead of guessing.','Based on: workspace review guidance']
-  ];
+    [
+        "Which critical CVE should we patch first, and why?",
+        "Prioritize the payment gateway. Its public endpoint runs an affected version and the CVE appears in the known exploited catalog. The higher-scoring issue affects an isolated test host. Verify the gateway fix with a fresh scan.",
+        "Asset inventory \u00b7 version match \u00b7 exploitation catalog"
+    ],
+    [
+        "Does this leaked session put an admin account at risk?",
+        "The exposed login matches a privileged account. The capture predates the password reset, but a reset alone does not establish that every session ended. Revoke remaining sessions and review sign-ins since the capture.",
+        "Infostealer record \u00b7 account roles \u00b7 reset history"
+    ],
+    [
+        "Can we confirm a ransomware attack on our supplier?",
+        "Keep the claim unverified. All three articles trace back to one leak post. Two suppliers share the name, and the post gives no domain. Request confirmation from the supplier contact on file.",
+        "Leak post \u00b7 source links \u00b7 supplier register"
+    ],
+    [
+        "Which lookalike domain needs a takedown request today?",
+        "Prioritize the domain hosting a copy of the customer login. The other domain is parked. Preserve the capture, confirm the site is unauthorized and submit the evidence to its host.",
+        "Domain inventory \u00b7 page capture \u00b7 approved partners"
+    ],
+    [
+        "What should we tell the board about this incident?",
+        "Two inboxes received the phishing message. The domain is now blocked. Account compromise remains unconfirmed. The identity team is reviewing sign-ins and will report any access requiring containment.",
+        "Mail delivery records \u00b7 block list \u00b7 incident timeline"
+    ]
+];
   const out=one('.ask-out',ask),q=one('.ask-q',out),a=one('.ask-a',out),cite=one('.ask-cite',out),chips=all('[data-ask]',ask);
   out.removeAttribute('aria-live');
   const spoken=document.createElement('p');spoken.className='sr';spoken.setAttribute('aria-live','polite');ask.append(spoken);
@@ -518,6 +491,7 @@ if(ask){
       if(i>=answer.length){clearInterval(timer);a.classList.remove('typing');cite.textContent=source}
     },16);
   }));
+  chips[0].click();
 }
 // Tour autoplay: moves to the next view every few seconds while the tour is on screen.
 // It stops as soon as the visitor picks a view, and the Autoplay button turns it on or off.
@@ -544,4 +518,100 @@ if(tour&&tourBar&&autoButton){
   listen(window,'motionchange',run);listen(document,'visibilitychange',run);
 }
 
+// Rotate only while the diagram is visible. Manual selection always takes precedence.
+const funnel=one('.funnel');
+if(funnel && 'IntersectionObserver' in window){
+  const items=all('.depths details',funnel);
+  let visible=false,manual=false;
+  function syncDepth(){
+    funnel.classList.toggle('cycling',visible&&!manual&&!paused&&!document.hidden);
+  }
+  function takeControl(){manual=true;syncDepth()}
+  listen(funnel,'pointerdown',takeControl);
+  listen(funnel,'focusin',takeControl);
+  listen(funnel,'animationend',e=>{
+    if(e.animationName!=='depthTimer'||!funnel.classList.contains('cycling'))return;
+    const i=items.findIndex(item=>item.open);
+    if(i>=0){items[i].open=false;items[(i+1)%items.length].open=true}
+  });
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.45;
+    syncDepth();
+  },{threshold:[0,.45]}).observe(funnel);
+  listen(window,'motionchange',syncDepth);
+  listen(document,'visibilitychange',syncDepth);
+}
+// Orthographic sphere. Lighting stays in view space as the map turns under it.
+const globe=one('.object-map .moon');
+if(globe && 'IntersectionObserver' in window){
+  const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+  let active=false, draw, frame=0, prev=0, elapsed=0, loading=false;
+  function animate(now){
+    if(!prev)prev=now;
+    if(now-prev>=50){
+      elapsed+=Math.min(now-prev,160);
+      prev=now;
+      draw(elapsed/360000);
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function syncGlobe(){
+    cancelAnimationFrame(frame);
+    prev=0;
+    if(!active||document.hidden||paused||!ctx)return;
+    if(draw){frame=requestAnimationFrame(animate);return}
+    if(loading)return;
+    loading=true;
+    const img=new Image();
+    img.onload=()=>{
+      const source=document.createElement('canvas');
+      const width=source.width=img.naturalWidth, height=source.height=img.naturalHeight;
+      const sc=source.getContext('2d');
+      sc.drawImage(img,0,0);
+      const pixels=sc.getImageData(0,0,width,height).data;
+      // Top half stores terrain, bottom half stores lights.
+      const tex=new Uint8Array(width*height);
+      for(let i=0;i<tex.length;i++)tex[i]=pixels[4*i];
+      const size=canvas.width=canvas.height=Math.min(600,Math.max(320,Math.round(globe.clientWidth*1.5)));
+      const image=ctx.createImageData(size,size), dst=image.data;
+      const n=size*size, lon=new Float32Array(n), row=new Int32Array(n);
+      const diffuse=new Float32Array(n), rim=new Float32Array(n), shine=new Float32Array(n);
+      const tilt=-.32, c=Math.cos(tilt), s=Math.sin(tilt);
+      for(let i=0;i<n;i++){
+        const x=(i%size+.5)*2/size-1, y=(Math.floor(i/size)+.5)*2/size-1;
+        const r=Math.hypot(x,y);
+        if(r>1){row[i]=-1;continue}
+        const z=Math.sqrt(1-r*r), light=-.72*x-.694*y;
+        lon[i]=width*(.5+Math.atan2(c*x+s*y,z)/(2*Math.PI));
+        row[i]=width*Math.floor(height*.5*(.5+Math.asin(c*y-s*x)/Math.PI));
+        diffuse[i]=.108+1.01*Math.max(0,light-.82*z);
+        const edge=Math.max(0,light)**4;
+        rim[i]=Math.exp((r-1)*17)*(.035+edge)*.9;
+        shine[i]=Math.exp((r-1)*145)*(.12+2*edge)+.66*Math.exp(-Math.hypot(x+.72,y+.694)*9);
+        dst[4*i+3]=255;
+      }
+      const half=width*height/2, mask=width-1;
+      draw=turn=>{
+        const offset=(turn%1)*width;
+        for(let i=0;i<n;i++){
+          if(row[i]<0)continue;
+          const u=lon[i]+width-offset, j=Math.floor(u), t=u-j;
+          const a=row[i]+(j&mask), b=row[i]+((j+1)&mask);
+          const rock=(tex[a]*(1-t)+tex[b]*t)*diffuse[i];
+          const city=(tex[a+half]*(1-t)+tex[b+half]*t)*.65;
+          const l=shine[i], h=rim[i];
+          dst[i*4]=rock*.38+city*.34+h*10+l*135;
+          dst[i*4+1]=rock*.9+city+h*132+l*238;
+          dst[i*4+2]=rock+city*.88+h*140+l*245;
+        }
+        ctx.putImageData(image,0,0);
+      };
+      draw(0);globe.append(canvas);syncGlobe();
+    };
+    img.src='/assets/img/planet-map.webp';
+  }
+  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;syncGlobe()}).observe(globe);
+  listen(window,'motionchange',syncGlobe);
+  listen(document,'visibilitychange',syncGlobe);
+}
 })();
