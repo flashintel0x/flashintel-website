@@ -1266,3 +1266,11 @@ html[data-theme=light] :is([data-page=home],[data-page=platform]) #engine :is(em
  .ask .ask-chips button{font-size:12px}
  .ask-compose{margin:0 16px 16px}
 }
+
+/* Wide screens: keep the hero headline on three lines and the hero spread like on a laptop */
+@media (min-width:1181px){
+ [data-page=home] .hero-frame,[data-page=home] .hero-base{width:min(100% - var(--gutter)*2,1760px)}
+ .hero-text{width:min(780px,56%)}
+ .hero h1{max-width:none;font-size:clamp(65px,6.13vw,104px)}
+ .hero h1 .ln>span{white-space:nowrap}
+}
