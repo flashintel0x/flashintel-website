@@ -1274,3 +1274,11 @@ html[data-theme=light] :is([data-page=home],[data-page=platform]) #engine :is(em
  .hero h1{max-width:none;font-size:clamp(65px,6.13vw,104px)}
  .hero h1 .ln>span{white-space:nowrap}
 }
+
+/* Phones: keep the desktop pieces (all threat beacons on the globe) */
+@media (max-width:690px){
+ .hero .b3,.hero .b4,.hero .b5,.hero .b6,.hero .b7{display:block}
+ .hero .b3{left:34%;top:71%}.hero .b4{left:62%;top:38%}.hero .b5{left:84%;top:33%}.hero .b6{left:58%;top:79%}.hero .b7{left:31%;top:33%}
+ .hero .beacon:is(.b3,.b4,.b5,.b6,.b7):not(:hover):not(:focus-visible):not([aria-expanded=true]) span{opacity:0}
+ .hero .beacon:is(.b3,.b4,.b5,.b6,.b7):not(:hover):not(:focus-visible):not([aria-expanded=true]):before{opacity:0}
+}
