@@ -1282,3 +1282,8 @@ html[data-theme=light] :is([data-page=home],[data-page=platform]) #engine :is(em
  .hero .beacon:is(.b3,.b4,.b5,.b6,.b7):not(:hover):not(:focus-visible):not([aria-expanded=true]) span{opacity:0}
  .hero .beacon:is(.b3,.b4,.b5,.b6,.b7):not(:hover):not(:focus-visible):not([aria-expanded=true]):before{opacity:0}
 }
+
+/* Footer: founder */
+.endgrid .foot-founder{display:flex;flex-direction:column;gap:2px;margin-top:var(--s-200);max-width:none}
+.foot-founder b{color:var(--text);font:500 15px/22px var(--font);letter-spacing:0;text-transform:none}
+.foot-founder span{color:var(--accent-text);font:500 11px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase}
