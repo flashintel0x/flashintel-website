@@ -34,6 +34,12 @@ export default { async fetch(req, env) {
       req.headers.get('origin') !== url.origin ||
       req.headers.get('sec-fetch-site') !== 'same-origin') return reply(403,'origin');
   if (req.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase() !== 'application/json') return reply(415,'content_type');
+  if (env.DEMO_PREVIEW_ONLY === '1') {
+    const sample = await readBody(req);
+    if (sample.error || !sample.value || typeof sample.value !== 'object' || Array.isArray(sample.value))
+      return reply(sample.error || 400, 'invalid_body');
+    return reply(200,'preview_only');
+  }
   if (!env.DEMO_EMAIL?.send || !env.DEMO_IP_LIMIT?.limit || !env.DEMO_TOTAL_LIMIT?.limit) return reply(503,'unavailable');
   const ip = req.headers.get('cf-connecting-ip');
   if (!ip) return reply(503,'unavailable');

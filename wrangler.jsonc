@@ -9,6 +9,14 @@
     { "name": "DEMO_IP_LIMIT", "namespace_id": "812030401", "simple": { "limit": 5, "period": 60 } },
     { "name": "DEMO_TOTAL_LIMIT", "namespace_id": "812030402", "simple": { "limit": 30, "period": 60 } }
   ],
+  "previews": {
+    "vars": {
+      "DEMO_ORIGIN": "https://demo-form-preview-flashintel-website.m-bakhit.workers.dev",
+      "DEMO_PREVIEW_ONLY": "1"
+    },
+    "send_email": [],
+    "ratelimits": []
+  },
   "assets": {
     "binding": "ASSETS",
     "run_worker_first": ["/api/demo-request"],

@@ -330,6 +330,9 @@ if(cform){
     const res=await fetch('/api/demo-request',{method:'POST',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const data=await res.json();
+    if(res.ok && data.ok===true && data.code==='preview_only'){
+      say('Preview only: no email was sent.');return;
+    }
     if(res.ok && data.ok===true && data.code==='accepted'){
       cform.reset();say('Your demo request was sent. Our team will be in touch.');return;
     }
