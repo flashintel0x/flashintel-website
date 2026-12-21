@@ -1,3 +1,5 @@
+import { isBlockedBusinessEmail } from './business-email-policy.mjs';
+
 const path = '/api/demo-request';
 const recipient = 'sales@flashintel.net';
 const sender = 'demo-requests@forms.flashintel.net';
@@ -34,17 +36,12 @@ export default { async fetch(req, env) {
       req.headers.get('origin') !== url.origin ||
       req.headers.get('sec-fetch-site') !== 'same-origin') return reply(403,'origin');
   if (req.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase() !== 'application/json') return reply(415,'content_type');
-  if (env.DEMO_PREVIEW_ONLY === '1') {
-    const sample = await readBody(req);
-    if (sample.error || !sample.value || typeof sample.value !== 'object' || Array.isArray(sample.value))
-      return reply(sample.error || 400, 'invalid_body');
-    return reply(200,'preview_only');
-  }
-  if (!env.DEMO_EMAIL?.send || !env.DEMO_IP_LIMIT?.limit || !env.DEMO_TOTAL_LIMIT?.limit) return reply(503,'unavailable');
+  const preview = env.DEMO_PREVIEW_ONLY === '1';
+  if (!preview && (!env.DEMO_EMAIL?.send || !env.DEMO_IP_LIMIT?.limit || !env.DEMO_TOTAL_LIMIT?.limit)) return reply(503,'unavailable');
   const ip = req.headers.get('cf-connecting-ip');
-  if (!ip) return reply(503,'unavailable');
+  if (!preview && !ip) return reply(503,'unavailable');
   try {
-    if (!(await env.DEMO_IP_LIMIT.limit({ key: ip })).success) return reply(429,'rate',{ 'Retry-After':'60' });
+    if (!preview && !(await env.DEMO_IP_LIMIT.limit({ key: ip })).success) return reply(429,'rate',{ 'Retry-After':'60' });
     const parsed = await readBody(req);
     if (parsed.error) return reply(parsed.error,'invalid_body');
     const input = parsed.value;
@@ -61,6 +58,8 @@ export default { async fetch(req, env) {
     }
     if (!/^[^\s@<>"(),:;\\]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/.test(clean.email))
       return reply(400,'invalid_fields');
+    if (isBlockedBusinessEmail(clean.email)) return reply(400,'business_email_required');
+    if (preview) return reply(200,'preview_only');
     if (!(await env.DEMO_TOTAL_LIMIT.limit({ key:'demo' })).success) return reply(429,'rate',{ 'Retry-After':'60' });
     await env.DEMO_EMAIL.send({
       from:sender, to:recipient, subject:'FlashIntel website demo request',

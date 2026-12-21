@@ -336,6 +336,11 @@ if(cform){
     if(res.ok && data.ok===true && data.code==='accepted'){
       cform.reset();say('Your demo request was sent. Our team will be in touch.');return;
     }
+    if(res.status===400 && data.code==='business_email_required'){
+      const email=cform.elements.email;
+      setErr(email,'Enter an email address on your company domain. Personal and temporary email addresses are not accepted.');
+      email.focus();say('Please use your company email address.',true);return;
+    }
     if(res.status===429){say('Too many requests. Please wait a minute and try again.',true);return;}
     if(res.status===400||res.status===413){say('Check your details, shorten your message if needed, and try again.',true);return;}
     say('We could not send your request. Please try again or contact our sales team directly.',true);
