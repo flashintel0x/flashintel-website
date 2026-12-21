@@ -3,7 +3,15 @@
   // then `npx wrangler deploy`, which publishes the dist folder with these options.
   "name": "flashintel-website",
   "compatibility_date": "2026-11-29",
+  "main": "./demo-worker.mjs",
+  "send_email": [{ "name": "DEMO_EMAIL", "destination_address": "sales@flashintel.net", "allowed_sender_addresses": ["demo-requests@forms.flashintel.net"] }],
+  "ratelimits": [
+    { "name": "DEMO_IP_LIMIT", "namespace_id": "812030401", "simple": { "limit": 5, "period": 60 } },
+    { "name": "DEMO_TOTAL_LIMIT", "namespace_id": "812030402", "simple": { "limit": 30, "period": 60 } }
+  ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/demo-request"],
     "directory": "./dist",
     // /about serves about.html and /about.html redirects to /about, matching the clean addresses in the public build.
     "html_handling": "auto-trailing-slash",

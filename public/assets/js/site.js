@@ -303,8 +303,9 @@ focusModule();listen(window,'hashchange',focusModule);
 
 const cform=document.getElementById('contact-form');
 if(cform){
- const status=cform.querySelector('[data-status]'),to=cform.dataset.mailto||'';
- const names={firstname:'first name',lastname:'last name',email:'business email',jobtitle:'job title',company:'company',country:'country',message:'message'};
+ const status=cform.querySelector('[data-status]'), submit=cform.querySelector('button[type=submit]');
+ let sending=false;
+ const names={firstname:'first name',lastname:'last name',email:'business email',company:'company',message:'message'};
  const say=(text,bad)=>{status.textContent=text;status.classList.toggle('is-error',!!bad);};
  const setErr=(el,text)=>{let p=el.parentElement.querySelector('.fld-err');
   if(!text){if(p)p.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');return;}
@@ -317,14 +318,28 @@ if(cform){
  const fields=[...cform.querySelectorAll('input,select,textarea')];
  fields.forEach(el=>{el.addEventListener('blur',()=>{if(el.value||el.hasAttribute('aria-invalid'))setErr(el,check(el));});
   el.addEventListener('input',()=>{if(el.hasAttribute('aria-invalid'))setErr(el,check(el));});});
- cform.addEventListener('submit',e=>{e.preventDefault();say('');
+ cform.addEventListener('submit',async e=>{
+  e.preventDefault(); if(sending || !submit)return;
+  say('');
   let first=null;for(const el of fields){const err=check(el);setErr(el,err);if(err&&!first)first=el;}
   if(first){first.focus();say('Please fix the highlighted fields.',true);return;}
-  if(!to){say('This form cannot send yet because our contact address has not been published. Please check back soon.',true);return;}
-  const v=n=>cform.elements[n].value.trim();
-  const body=['Name: '+v('firstname')+' '+v('lastname'),'Email: '+v('email'),'Phone: '+(v('phone')||'not given'),'Job title: '+v('jobtitle'),'Company: '+v('company'),'Country: '+v('country'),'','Message:',v('message')].join('\n');
-  location.href='mailto:'+to+'?subject='+encodeURIComponent('FlashIntel enquiry from '+v('company'))+'&body='+encodeURIComponent(body);
-  say('Your email app should now open with the message ready to send. If it does not, write to '+to+'.');});
+  sending=true;submit.disabled=true;say('Sending your request…');
+  try {
+    const fieldsToSend=['firstname','lastname','email','company','message','website'];
+    const payload=Object.fromEntries(fieldsToSend.map(n=>[n,cform.elements[n].value]));
+    const res=await fetch('/api/demo-request',{method:'POST',credentials:'omit',redirect:'error',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await res.json();
+    if(res.ok && data.ok===true && data.code==='accepted'){
+      cform.reset();say('Your demo request was sent. Our team will be in touch.');return;
+    }
+    if(res.status===429){say('Too many requests. Please wait a minute and try again.',true);return;}
+    if(res.status===400||res.status===413){say('Check your details, shorten your message if needed, and try again.',true);return;}
+    say('We could not send your request. Please try again or contact our sales team directly.',true);
+  } catch {
+    say('We could not send your request. Please try again or contact our sales team directly.',true);
+  } finally {sending=false;submit.disabled=false;}
+ });
 }
 
 // ===== Motion layer =====
