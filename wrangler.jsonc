@@ -12,14 +12,16 @@
   "previews": {
     "vars": {
       "DEMO_ORIGIN": "https://demo-form-preview-flashintel-website.m-bakhit.workers.dev",
-      "DEMO_PREVIEW_ONLY": "1"
+      "DEMO_PREVIEW_ONLY": "1",
+      "DEMO_TEST_DIGEST": "ed1c0cd034a76185efa4004919e2df730a84ff9a2278bc6263a03374c84caac4",
+      "DEMO_TEST_EXPIRY": "1797832531345"
     },
-    "send_email": [],
+    "send_email": [{ "name": "DEMO_EMAIL", "destination_address": "sales@flashintel.net", "allowed_sender_addresses": ["demo-requests@forms.flashintel.net"] }],
     "ratelimits": []
   },
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/demo-request"],
+    "run_worker_first": ["/api/demo-request", "/api/demo-delivery-check"],
     "directory": "./dist",
     // /about serves about.html and /about.html redirects to /about, matching the clean addresses in the public build.
     "html_handling": "auto-trailing-slash",
