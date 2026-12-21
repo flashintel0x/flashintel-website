@@ -28,24 +28,6 @@ async function readBody(req) {
 }
 export default { async fetch(req, env) {
   const url = new URL(req.url);
-  if (url.pathname === '/api/demo-delivery-check') {
-    if (env.DEMO_PREVIEW_ONLY !== '1' || !env.DEMO_TEST_DIGEST ||
-        Date.now() >= Number(env.DEMO_TEST_EXPIRY) || req.method !== 'POST') return reply(404,'not_found');
-    const secret = req.headers.get('Authorization') || '';
-    if (!/^Bearer [a-f0-9]{64}$/.test(secret)) return reply(404,'not_found');
-    const buffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret.slice(7)));
-    const hash = Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2,'0')).join('');
-    let diff = 0;
-    for (let i=0;i<64;i++) diff |= hash.charCodeAt(i) ^ env.DEMO_TEST_DIGEST.charCodeAt(i);
-    if (diff !== 0) return reply(404,'not_found');
-    try {
-      const result = await env.DEMO_EMAIL.send({
-        from:sender,to:recipient,subject:'FlashIntel website demo request',
-        text:'FlashIntel delivery test. No customer data. No reply needed.'
-      });
-      return Response.json({ok:true,messageId:result?.messageId ?? null},{headers:{'Cache-Control':'no-store'}});
-    } catch { return reply(503,'delivery_unavailable'); }
-  }
   if (url.pathname !== path) return env.ASSETS.fetch(req);
   if (req.method !== 'POST') return reply(405,'method',{ Allow:'POST' });
   if (url.origin !== (env.DEMO_ORIGIN || 'https://flashintel.net') ||
