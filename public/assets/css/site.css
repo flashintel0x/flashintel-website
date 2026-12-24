@@ -1287,3 +1287,6 @@ html[data-theme=light] :is([data-page=home],[data-page=platform]) #engine :is(em
 .endgrid .foot-founder{display:flex;flex-direction:column;gap:2px;margin-top:var(--s-200);max-width:none}
 .foot-founder b{color:var(--text);font:500 15px/22px var(--font);letter-spacing:0;text-transform:none}
 .foot-founder span{color:var(--accent-text);font:500 11px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* Phones show the desktop layout: the page is laid out 1280px wide (viewport meta in build.mjs) and the phone scales it to fit. Keep phone browsers from enlarging text on their own, so the page looks exactly like the desktop one. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

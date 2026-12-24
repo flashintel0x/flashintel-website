@@ -53,7 +53,7 @@ for(const file of pages){
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=1280">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}">
 ${meta.noindex?'<meta name="robots" content="noindex">\n':''}${SITE_URL&&!meta.noindex?`<link rel="canonical" href="${esc(url)}">\n<meta property="og:url" content="${esc(url)}">\n`:''}<meta property="og:type" content="website">
